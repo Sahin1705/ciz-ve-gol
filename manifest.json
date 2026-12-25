@@ -1,0 +1,35 @@
+{
+    "name": "Çiz ve Gol",
+    "short_name": "Çiz ve Gol",
+    "start_url": ".",
+    "display": "fullscreen",
+    "background_color": "#040A12",
+    "theme_color": "#00C98A",
+    "description": "Çiz ve Gol — 3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, şutunu vur, 10 HD stadyum ve 50 temada golünü at!",
+    "orientation": "landscape",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

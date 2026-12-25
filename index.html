@@ -1,175 +1,195 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Çiz ve Gol — Resmi Destek & Yardım Merkezi</title>
-  <link rel="icon" type="image/png" href="./icon.png" />
+  <base href="/ciz-ve-gol/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Çiz ve Gol — 3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, engelleri aş, 10 HD stadyum ve 50 temada golünü at!">
+  <meta name="theme-color" content="#040A12">
+
+  <!-- Open Graph / Streamer & Social Share Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Çiz ve Gol — Tarayıcıda Hemen Oyna!">
+  <meta property="og:description" content="3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, şutunu vur ve golünü at!">
+  <meta property="og:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Çiz ve Gol — 3D Fizik Futbol Oyunu">
+  <meta name="twitter:description" content="Tarayıcıdan indirmeden tam sürüm oyna!">
+  <meta name="twitter:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
+
+  <!-- iOS / PWA meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Çiz ve Gol">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Çiz ve Gol — 3D Fizik Futbol Oyunu</title>
+  <link rel="manifest" href="manifest.json">
+
   <style>
-    :root {
-      --bg: #08111f;
-      --card: rgba(16, 29, 49, 0.86);
-      --border: rgba(0, 201, 138, 0.28);
-      --accent: #00c98a;
-      --gold: #ffc21a;
-      --text: #f3f7fc;
-      --muted: #9fb2c8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #040A12;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #122847 0%, var(--bg) 62%);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding: 36px 18px 64px;
     }
-    .container { max-width: 820px; margin: 0 auto; }
-    .hero {
+
+    #stadium-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 38%, #0d283a 0%, #06101b 56%, #03070d 100%);
+      color: #f8fafc;
+      transition: opacity 0.45s ease;
     }
-    .hero img {
-      width: 92px;
-      height: 92px;
+
+    #stadium-boot.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-logo {
+      width: 84px;
+      height: 84px;
       border-radius: 22px;
-      box-shadow: 0 10px 26px rgba(0, 201, 138, 0.28);
-      flex-shrink: 0;
+      box-shadow: 0 0 36px rgba(0, 201, 138, 0.38);
+      border: 1.5px solid rgba(0, 201, 138, 0.55);
+      margin-bottom: 18px;
+      animation: pulseGlow 1.6s ease-in-out infinite;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(0, 201, 138, 0.16);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+
+    .boot-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
     }
-    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { color: var(--muted); font-size: 15px; margin-top: 4px; }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    h3 { font-size: 16px; font-weight: 700; margin: 14px 0 6px; color: #ffffff; }
-    p, li { color: #d6e2f0; font-size: 15px; }
-    ul { padding-left: 20px; margin-top: 8px; }
-    li { margin-bottom: 6px; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 18px;
-      border-radius: 14px;
-      transition: transform 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--accent); color: #052017; }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
+
+    .boot-sub {
       font-size: 13px;
-      margin-top: 32px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      font-weight: 600;
     }
-    a.inline { color: var(--gold); text-decoration: none; }
-    a.inline:hover { text-decoration: underline; }
-    @media (max-width: 560px) {
-      .hero { flex-direction: column; text-align: center; }
+
+    .boot-bar {
+      width: 190px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #00c98a, #38bdf8);
+      animation: slideBar 1.15s ease-in-out infinite;
+    }
+
+    .boot-links {
+      position: fixed;
+      bottom: 12px;
+      display: flex;
+      gap: 14px;
+      font-size: 11.5px;
+    }
+
+    .boot-links a {
+      color: rgba(148, 163, 184, 0.72);
+      text-decoration: none;
+    }
+
+    .boot-links a:hover {
+      color: #00c98a;
+    }
+
+    /* Mobile Portrait Rotate Hint */
+    #portrait-rotate-tip {
+      display: none;
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9990;
+      background: rgba(7, 19, 34, 0.90);
+      color: #e2e8f0;
+      border: 1px solid rgba(0, 201, 138, 0.45);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+      #portrait-rotate-tip.menu-active {
+        display: block;
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.98); box-shadow: 0 0 26px rgba(0, 201, 138, 0.30); }
+      50% { transform: scale(1.03); box-shadow: 0 0 42px rgba(0, 201, 138, 0.58); }
+    }
+
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(230%); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <img src="./icon.png" alt="Çiz ve Gol App Icon" />
-      <div>
-        <span class="badge">iOS • Resmi Destek Merkezi</span>
-        <h1>Çiz ve Gol</h1>
-        <p class="subtitle">3D Fizik Tabanlı Futbol & Çizim Bulmaca Oyunu — Destek, SSS ve İletişim</p>
-      </div>
-    </header>
-
-    <section class="card">
-      <h2>Destek & İletişim (Support & Contact)</h2>
-      <p>
-        <strong>Çiz ve Gol</strong> ile ilgili her türlü soru, hata bildirimi, geri bildirim veya öneriniz için doğrudan geliştirici ekibimize ulaşabilirsiniz. Mesajlarınıza en geç 24–48 saat içinde dönüş yapılmaktadır.
-      </p>
-      <p style="margin-top:10px;">
-        For any technical support, feedback, or inquiries regarding <strong>Çiz ve Gol</strong>, please contact the developer directly via email below. We respond within 24–48 hours.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:sadg7561@gmail.com?subject=%C3%87iz%20ve%20Gol%20Destek">
-          ✉️ E-posta Gönder: sadg7561@gmail.com
-        </a>
-        <a class="btn btn-secondary" href="./privacy.html">
-          🔒 Gizlilik Politikası (Privacy Policy)
-        </a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Sıkça Sorulan Sorular (FAQ)</h2>
-      <h3>1. Oyun ilerlemem nerede saklanıyor?</h3>
-      <p>Geçtiğiniz bölümler, kazandığınız altınlar, açtığınız formalar/toplar/temalar ve özel bölümleriniz tamamen cihazınızın yerel hafızasında saklanır. Hesap açmanıza gerek yoktur.</p>
-
-      <h3>2. Dikey Kule Modu'na nasıl geçilir?</h3>
-      <p>Ana ekrandaki mor renkli <strong>DİKEY (500 Kule)</strong> kartına dokunduğunuzda ekran otomatik olarak dikey moda döner; ana menüye döndüğünüzde yatay stadyum görünümüne geri geçer.</p>
-
-      <h3>3. Kendi yaptığım bölümü arkadaşımla nasıl paylaşırım?</h3>
-      <p>Ana menüden <strong>EDİTÖR</strong> bölümüne girip bölümünüzü tasarladıktan sonra paylaşım kodunu kopyalayabilir, arkadaşınız ise <strong>ÖZEL</strong> ekranından bu kodu yapıştırarak oynayabilir.</p>
-
-      <h3>4. Ses veya müziği nasıl kapatabilirim?</h3>
-      <p>Ana ekranın sağ üst köşesindeki müzik (🎵) ve ses efekti (🔊) butonlarından istediğiniz an ayrı ayrı açıp kapatabilirsiniz.</p>
-    </section>
-
-    <section class="card">
-      <h2>Uygulama Bilgileri (App Information)</h2>
-      <ul>
-        <li><strong>Uygulama Adı / App Name:</strong> Çiz ve Gol</li>
-        <li><strong>Geliştirici / Developer:</strong> Şahin Dağlı</li>
-        <li><strong>İletişim / Contact Email:</strong> <a class="inline" href="mailto:sadg7561@gmail.com">sadg7561@gmail.com</a></li>
-        <li><strong>Platform:</strong> Apple iOS / iPadOS</li>
-        <li><strong>Gizlilik Politikası:</strong> <a class="inline" href="./privacy.html">Gizlilik Politikamızı Görüntüle</a></li>
-      </ul>
-    </section>
-
-    <footer>
-      © 2026 Şahin Dağlı • Çiz ve Gol. Tüm hakları saklıdır.
-    </footer>
+  <div id="stadium-boot">
+    <img class="boot-logo" src="favicon.png" alt="Çiz ve Gol">
+    <div class="boot-title">ÇİZ VE GOL</div>
+    <div class="boot-sub">3D Stadyum &amp; Fizik Motoru Yükleniyor...</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    <div class="boot-links">
+      <a href="support.html" target="_blank" rel="noopener">Destek Merkezi</a>
+      <a href="privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a>
+    </div>
   </div>
+
+  <div id="portrait-rotate-tip" class="menu-active">🔄 En iyi deneyim için telefonu yatay çevir</div>
+
+  <script>
+    window.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+    });
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('stadium-boot');
+      if (boot) {
+        boot.classList.add('hidden');
+        setTimeout(function () {
+          if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 500);
+      }
+      setTimeout(function () {
+        var tip = document.getElementById('portrait-rotate-tip');
+        if (tip) tip.classList.remove('menu-active');
+      }, 6500);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
