@@ -14,6 +14,22 @@
         /[#&](access_token|refresh_token|error_description)=/i.test(h)
       ) {
         window.location.replace('./play/' + q + h);
+        return;
+      }
+      // Proactively purge any legacy root-scope Flutter Service Worker & CacheStorage
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        }).catch(function () {});
+      }
+      if ('caches' in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            if (k.indexOf('flutter') !== -1 || k.indexOf('canvaskit') === -1) {
+              caches.delete(k);
+            }
+          });
+        }).catch(function () {});
       }
     })();
   </script>

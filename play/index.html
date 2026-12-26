@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <base href="/ciz-ve-gol/play/">
+  <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -174,15 +174,6 @@
   <div id="portrait-rotate-tip" class="menu-active">🔄 En iyi deneyim için telefonu yatay çevir</div>
 
   <script>
-    // Unregister any legacy Flutter PWA service worker so visitors always get
-    // the exact latest deployed build immediately without stale JS cache lag.
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function (regs) {
-        for (var i = 0; i < regs.length; i++) {
-          regs[i].unregister();
-        }
-      }).catch(function () {});
-    }
     window.addEventListener('contextmenu', function (e) {
       e.preventDefault();
     });
@@ -199,7 +190,47 @@
         if (tip) tip.classList.remove('menu-active');
       }, 6500);
     });
+
+    // Purge any legacy controlling Service Worker + stale flutter-app-cache BEFORE
+    // booting Flutter so the browser never serves an older cached main.dart.js.
+    (function bootCleanFlutter() {
+      function loadBootstrap() {
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js?v=58';
+        s.async = true;
+        document.body.appendChild(s);
+      }
+
+      var hasController = ('serviceWorker' in navigator) && !!navigator.serviceWorker.controller;
+      var jobs = [];
+      if ('serviceWorker' in navigator) {
+        jobs.push(
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }).catch(function () {})
+        );
+      }
+      if ('caches' in window) {
+        jobs.push(
+          caches.keys().then(function (keys) {
+            return Promise.all(
+              keys
+                .filter(function (k) { return k.indexOf('flutter') !== -1; })
+                .map(function (k) { return caches.delete(k); })
+            );
+          }).catch(function () {})
+        );
+      }
+
+      if (hasController && !sessionStorage.getItem('cvg_sw_cleared_58')) {
+        sessionStorage.setItem('cvg_sw_cleared_58', '1');
+        Promise.all(jobs).finally(function () {
+          window.location.reload();
+        });
+        return;
+      }
+      Promise.all(jobs).finally(loadBootstrap);
+    })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
