@@ -115,59 +115,80 @@
       border-bottom: 1px solid var(--border-subtle);
     }
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       font-weight: 900;
-      font-size: 19px;
+      font-size: 18px;
       letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
     }
     .brand img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
       box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+      flex-shrink: 0;
     }
     .brand-tag {
+      display: inline-flex;
+      align-items: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--emerald-bright);
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-left: 4px;
+      white-space: nowrap;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 15px;
       list-style: none;
+      flex-wrap: nowrap;
+    }
+    .nav-links li {
+      white-space: nowrap;
     }
     .nav-links a {
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 650;
       color: #cbd5e1;
       transition: color 0.15s ease;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--emerald-bright); }
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-shrink: 0;
     }
     .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border-subtle);
       color: var(--text);
@@ -176,6 +197,7 @@
       padding: 8px 12px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.15s ease;
     }
     .lang-btn:hover { background: rgba(255, 255, 255, 0.14); }
@@ -953,8 +975,10 @@
     .theater-bar-btns { display: flex; gap: 8px; }
     #theaterIframe { width: 100%; flex: 1; border: none; background: #000; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1100px) {
       .nav-links { display: none; }
+    }
+    @media (max-width: 960px) {
       .hero-grid, .hub-grid { grid-template-columns: 1fr; }
       .steps-grid, .modes-grid { grid-template-columns: 1fr; }
       .mode-card.featured { grid-column: span 1; flex-direction: column; align-items: flex-start; }
@@ -993,12 +1017,12 @@
         <span>ÇİZ VE GOL <span class="brand-tag" id="navBuildTag">v1.1.0 • Build #58</span></span>
       </a>
       <ul class="nav-links">
-        <li><a href="#amac" data-i18n="nav_purpose">Amacı &amp; Oynanış</a></li>
-        <li><a href="#modlar" data-i18n="nav_modes">Oyun Modları</a></li>
+        <li><a href="#amac" data-i18n="nav_purpose">Oynanış</a></li>
+        <li><a href="#modlar" data-i18n="nav_modes">Modlar</a></li>
         <li><a href="#mekanikler" data-i18n="nav_mechanics">Mekanikler</a></li>
         <li><a href="#stadyumlar" data-i18n="nav_stadiums">Stadyumlar</a></li>
         <li><a href="#guncellemeler" data-i18n="nav_updates">Güncellemeler</a></li>
-        <li><a href="#arena" data-i18n="nav_arena">Sıralama &amp; Düello</a></li>
+        <li><a href="#arena" data-i18n="nav_arena">Sıralama</a></li>
         <li><a href="#sss" data-i18n="nav_faq">SSS</a></li>
       </ul>
       <div class="nav-actions">
@@ -1455,12 +1479,12 @@
     // =========================================================================
     var I18N = {
       tr: {
-        nav_purpose: 'Amacı & Oynanış',
-        nav_modes: 'Oyun Modları',
+        nav_purpose: 'Oynanış',
+        nav_modes: 'Modlar',
         nav_mechanics: 'Mekanikler',
         nav_stadiums: 'Stadyumlar',
         nav_updates: 'Güncellemeler',
-        nav_arena: 'Sıralama & Düello',
+        nav_arena: 'Sıralama',
         nav_faq: 'SSS',
         nav_play_now: '⚽ HEMEN OYNA',
         hero_badge: 'iOS • ANDROID • WEB TARAYICI — ÇAPRAZ PLATFORM',
@@ -1571,12 +1595,12 @@
         th_full: '⛶ Tam Sayfa Aç'
       },
       en: {
-        nav_purpose: 'How It Works',
-        nav_modes: 'Game Modes',
+        nav_purpose: 'Gameplay',
+        nav_modes: 'Modes',
         nav_mechanics: 'Mechanics',
         nav_stadiums: 'Stadiums',
         nav_updates: 'Updates',
-        nav_arena: 'Leaderboard & Duels',
+        nav_arena: 'Leaderboard',
         nav_faq: 'FAQ',
         nav_play_now: '⚽ PLAY NOW',
         hero_badge: 'iOS • ANDROID • WEB BROWSER — CROSS-PLATFORM',
