@@ -654,6 +654,19 @@
       object-fit: cover;
       display: block;
       transition: opacity 0.25s ease;
+      animation: cinemaBreathe 14s ease-in-out infinite alternate;
+      transform-origin: center center;
+    }
+    @keyframes cinemaBreathe {
+      0% { transform: scale(1.02) translate3d(-5px, -2px, 0); }
+      100% { transform: scale(1.055) translate3d(5px, 3px, 0); }
+    }
+    #stadiumFxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
     .stadium-overlay {
       position: absolute;
@@ -998,9 +1011,9 @@
 <body>
 
   <!-- Official Store & Web Links Configuration -->
-  <script src="./releases.js?v=58"></script>
+  <script src="./releases.js?v=59"></script>
   <script>
-    var _cvgBuildQ = '?b=' + (window.CVG_CURRENT_BUILD || 58);
+    var _cvgBuildQ = '?b=' + (window.CVG_CURRENT_BUILD || 59);
     window.CVG_STORE_LINKS = {
       webPlayUrl: './play/' + _cvgBuildQ,
       // Paste live App Store & Google Play URLs here once store listings go public:
@@ -1014,7 +1027,7 @@
     <div class="nav-inner">
       <a href="#top" class="brand">
         <img src="./icon.png" alt="Çiz ve Gol İkon" />
-        <span>ÇİZ VE GOL <span class="brand-tag" id="navBuildTag">v1.1.0 • Build #58</span></span>
+        <span>ÇİZ VE GOL <span class="brand-tag" id="navBuildTag">v1.1.0 • Build #59</span></span>
       </a>
       <ul class="nav-links">
         <li><a href="#amac" data-i18n="nav_purpose">Oynanış</a></li>
@@ -1309,6 +1322,7 @@
 
         <div class="stadium-stage">
           <img src="./media/stadium_backdrop_hd.jpg" alt="Stadyum Önizleme" class="bg" id="stadiumPreviewImg" />
+          <canvas id="stadiumFxCanvas" width="960" height="412"></canvas>
           <div class="stadium-overlay">
             <div class="stadium-info">
               <h3 id="stadiumTitle">Şampiyonlar Gecesi Arenası</h3>
@@ -1890,10 +1904,12 @@
     });
 
     // =========================================================================
-    // 3. STADIUM GALLERY SWITCHER
+    // 3. STADIUM GALLERY SWITCHER + LIVE 60 FPS ATMOSPHERE CANVAS
     // =========================================================================
+    var activeStadiumImgPath = './media/stadium_backdrop_hd.jpg';
     function updateStadiumFromTab(tab) {
-      document.getElementById('stadiumPreviewImg').src = tab.getAttribute('data-img');
+      activeStadiumImgPath = tab.getAttribute('data-img') || './media/stadium_backdrop_hd.jpg';
+      document.getElementById('stadiumPreviewImg').src = activeStadiumImgPath;
       document.getElementById('stadiumTitle').textContent =
         tab.getAttribute(currentLang === 'tr' ? 'data-title-tr' : 'data-title-en');
       document.getElementById('stadiumDesc').textContent =
@@ -1906,6 +1922,104 @@
         updateStadiumFromTab(tab);
       });
     });
+
+    (function initLiveStadiumShowcaseFx() {
+      var c = document.getElementById('stadiumFxCanvas');
+      if (!c) return;
+      var sctx = c.getContext('2d');
+      var W = 960, H = 412;
+      var startMs = performance.now();
+
+      function drawCone(ox, oy, x1, y1, x2, y2, rgbaTop) {
+        var g = sctx.createLinearGradient(ox, oy, (x1 + x2) * 0.5, y1);
+        g.addColorStop(0, rgbaTop);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        sctx.fillStyle = g;
+        sctx.beginPath();
+        sctx.moveTo(ox, oy);
+        sctx.lineTo(x1, y1);
+        sctx.lineTo(x2, y2);
+        sctx.closePath();
+        sctx.fill();
+      }
+
+      function tickStadiumFx(nowMs) {
+        var t = (nowMs - startMs) * 0.001;
+        sctx.clearRect(0, 0, W, H);
+
+        var isNeon = activeStadiumImgPath.indexOf('neon') !== -1;
+        var isSpace = activeStadiumImgPath.indexOf('space') !== -1;
+        var isVolcano = activeStadiumImgPath.indexOf('volcano') !== -1;
+        var isSnow = activeStadiumImgPath.indexOf('snow') !== -1;
+        var isGiza = activeStadiumImgPath.indexOf('giza') !== -1;
+
+        var sw1 = Math.sin(t * 0.55) * 52;
+        var sw2 = Math.cos(t * 0.43 + 0.9) * 52;
+
+        // 1. Volumetric Sweeping Floodlights / Sun-Rays / Neon Lasers
+        if (isNeon) {
+          drawCone(W * 0.16, -15, W * 0.06 + sw1, H * 0.9, W * 0.40 + sw1, H * 0.9, 'rgba(232,121,249,0.16)');
+          drawCone(W * 0.84, -15, W * 0.58 + sw2, H * 0.9, W * 0.92 + sw2, H * 0.9, 'rgba(34,211,238,0.15)');
+        } else if (isGiza) {
+          drawCone(W * 0.30, -20, W * 0.16 + sw1, H * 0.88, W * 0.60 + sw1, H * 0.88, 'rgba(253,224,71,0.13)');
+        } else {
+          drawCone(W * 0.14, -15, W * 0.08 + sw1, H * 0.88, W * 0.44 + sw1, H * 0.88, 'rgba(224,242,254,0.12)');
+          drawCone(W * 0.86, -15, W * 0.56 + sw2, H * 0.88, W * 0.92 + sw2, H * 0.88, 'rgba(224,242,254,0.10)');
+        }
+
+        // 2. Crowd Camera Flashes across grandstands
+        for (var i = 0; i < 24; i++) {
+          var period = 2.3 + (i % 7) * 0.45;
+          var ph = ((t * 1.25 + i * 0.83) / period) % 1.0;
+          if (ph < 0.11) {
+            var inten = Math.sin((ph / 0.11) * Math.PI);
+            var fx = (((i * 0.371 + 0.06) % 0.90) + 0.05) * W;
+            var fy = (0.18 + ((i * 0.618) % 1.0) * 0.38) * H;
+            sctx.fillStyle = 'rgba(255,255,255,' + (0.88 * inten).toFixed(2) + ')';
+            sctx.beginPath(); sctx.arc(fx, fy, 2.4, 0, Math.PI * 2); sctx.fill();
+            sctx.strokeStyle = 'rgba(255,255,255,' + (0.68 * inten).toFixed(2) + ')';
+            sctx.lineWidth = 1.1;
+            var arm = 8.5 * inten;
+            sctx.beginPath();
+            sctx.moveTo(fx - arm, fy); sctx.lineTo(fx + arm, fy);
+            sctx.moveTo(fx, fy - arm * 0.8); sctx.lineTo(fx, fy + arm * 0.8);
+            sctx.stroke();
+          }
+        }
+
+        // 3. Biome-specific particles
+        if (isSnow) {
+          for (var s = 0; s < 32; s++) {
+            var d = (s % 3) + 1;
+            var sx = ((((s * 0.173) % 1.0) + Math.sin(t + s) * 0.02 * d + 1.0) % 1.0) * W;
+            var sy = (((s * 0.231 + t * (0.07 + d * 0.035)) % 1.08) - 0.04) * H;
+            sctx.fillStyle = 'rgba(255,255,255,' + (0.35 + d * 0.18).toFixed(2) + ')';
+            sctx.beginPath(); sctx.arc(sx, sy, 1.1 + d * 0.7, 0, Math.PI * 2); sctx.fill();
+          }
+        } else if (isVolcano) {
+          for (var e = 0; e < 24; e++) {
+            var ep = (t * (0.15 + (e % 4) * 0.035) + e * 0.19) % 1.0;
+            var ex = ((((e * 0.193) % 0.94) + 0.03) + Math.sin(t * 2.1 + e) * 0.018) * W;
+            var ey = (1.03 - ep * 1.06) * H;
+            sctx.fillStyle = 'rgba(251,146,60,' + ((1.0 - ep) * 0.85).toFixed(2) + ')';
+            sctx.beginPath(); sctx.arc(ex, ey, 1.4 + (1.0 - ep) * 1.6, 0, Math.PI * 2); sctx.fill();
+          }
+        } else if (isSpace) {
+          var mc = (t * 0.26) % 1.0;
+          if (mc < 0.22) {
+            var mp = mc / 0.22;
+            var hx = (0.22 + mp * 0.56) * W, hy = (0.08 + mp * 0.26) * H;
+            sctx.strokeStyle = 'rgba(255,255,255,' + (Math.sin(mp * Math.PI) * 0.88).toFixed(2) + ')';
+            sctx.lineWidth = 1.8;
+            sctx.beginPath(); sctx.moveTo(hx - 48, hy - 20); sctx.lineTo(hx, hy); sctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(tickStadiumFx);
+      }
+
+      requestAnimationFrame(tickStadiumFx);
+    })();
 
     // =========================================================================
     // 4. GHOST DUEL LAUNCHER

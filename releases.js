@@ -1,15 +1,39 @@
 // Official Release & Build Changelog Feed for Çiz ve Gol (Draw & Goal)
 // Keep the newest build at index 0 and increment CVG_CURRENT_BUILD on every release.
 window.CVG_CURRENT_VERSION = 'v1.1.0';
-window.CVG_CURRENT_BUILD = 58;
+window.CVG_CURRENT_BUILD = 59;
 
 window.CVG_RELEASES = [
+  {
+    build: 59,
+    version: 'v1.1.0',
+    dateTr: '27 Aralık 2026',
+    dateEn: 'Dec 27, 2026',
+    isLatest: true,
+    badgeColor: 'green',
+    tagTr: 'CANLI STADYUM & ATMOSFER',
+    tagEn: 'LIVING STADIUMS & FX',
+    titleTr: '60–120 FPS Canlı Stadyum Tribünleri, Projektörler & 3D Derinlik Paralaksı',
+    titleEn: '60–120 FPS Living Stadiums, Volumetric Floodlights & 3D Depth Parallax',
+    itemsTr: [
+      '0 MB ek boyutla 10 HD Stadyum ve 50 Açık Dünya Temasının tamamına 60–120 FPS canlı GPU atmosfer katmanı (LiveBackdropFx) eklendi.',
+      'Tribünlerde çakan taraftar kamera flaşları (şut ve gol anında coşkusu 3 katına çıkar!), salınan projektör huzmeleri ve akan UEFA tarzı LED saha kenarı ışık dalgası devreye alındı.',
+      'Her sahaya özel biyom hayatı: yağmur ve çim sıçrama halkaları, çift katmanlı kar + Kuzey Işıkları (Aurora), volkan kıvılcımları ve magma nabzı, uzayda kayan yıldızlar, okyanus pırıltıları ve su altı ışık kırılmaları eklendi.',
+      'Maç içinde topun uçuşuna tepki veren 3D derinlik paralaksı; Ana Menü lobisinde ve Mağaza önizleme kartlarında seçili stadyum/temayı canlı yaşatan sinematik kamera nefesi aktif edildi.'
+    ],
+    itemsEn: [
+      'Added zero-bloat 60–120 FPS GPU live atmosphere overlays (LiveBackdropFx) across all 10 HD Stadiums and 50 Open-World Themes.',
+      'Grandstand crowd camera flashes (erupting 3x faster on shots and goals!), sweeping floodlight god-rays, and traveling LED perimeter board waves.',
+      'Bespoke biome life: rain with wet-turf splash ripples, multi-depth snow & undulating Aurora Borealis, rising volcano embers, shooting meteors, ocean sun-glints, and underwater caustics.',
+      'Ball-reactive 3D depth parallax in matches plus live cinema-breathing stadium & theme previews in the Main Menu Lobby, Shop, and Official Website.'
+    ]
+  },
   {
     build: 58,
     version: 'v1.1.0',
     dateTr: '26 Aralık 2026',
     dateEn: 'Dec 26, 2026',
-    isLatest: true,
+    isLatest: false,
     badgeColor: 'green',
     tagTr: 'ZIRH & BÜTÜNLÜK',
     tagEn: 'INTEGRITY SHIELD',
