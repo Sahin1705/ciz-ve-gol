@@ -1,195 +1,2028 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" dir="ltr">
 <head>
-  <base href="/ciz-ve-gol/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    // Instant deep-link router: forwards Ghost Duel links (?duel=...) and
+    // Supabase OAuth callbacks (?code=... / #access_token=...) directly to /play/
+    (function () {
+      var q = window.location.search || '';
+      var h = window.location.hash || '';
+      if (
+        /[?&](duel|code|error|token_hash)=/i.test(q) ||
+        /[#&](access_token|refresh_token|error_description)=/i.test(h)
+      ) {
+        window.location.replace('./play/' + q + h);
+      }
+    })();
+  </script>
+  <title>Çiz ve Gol — 3D Fizik Tabanlı Futbol &amp; Taktik Çizim Bulmaca Oyunu</title>
+  <meta name="description" content="Çizgini çiz, fiziğe hükmet, efsane golü at! 2.500+ bölüm, Sonsuz Lig, Haftalık Kupa, Bölüm Editörü, Topluluk Arenası ve Hayalet Düello ile iOS, Android ve Web'de ücretsiz oyna." />
+  <meta name="theme-color" content="#06101c" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="description" content="Çiz ve Gol — 3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, engelleri aş, 10 HD stadyum ve 50 temada golünü at!">
-  <meta name="theme-color" content="#040A12">
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Çiz ve Gol — Çizgini Çiz, Fiziğe Hükmet, Golü Yaz!" />
+  <meta property="og:description" content="2.500+ Bölüm, Sonsuz Lig, Dikey Kule, Bölüm Editörü ve Hayalet Düello. iOS, Android ve Web tarayıcında hemen oyna!" />
+  <meta property="og:url" content="https://sahin1705.github.io/ciz-ve-gol/" />
+  <meta property="og:image" content="https://sahin1705.github.io/ciz-ve-gol/media/stadium_backdrop_hd.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Çiz ve Gol — 3D Fizik Futbol Bulmacası" />
+  <meta name="twitter:description" content="Taktik çizgini çiz, engelleri aş ve 3 yıldızlı golü at. Web, iOS ve Android'de!" />
+  <meta name="twitter:image" content="https://sahin1705.github.io/ciz-ve-gol/media/stadium_backdrop_hd.jpg" />
 
-  <!-- Open Graph / Streamer & Social Share Card -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Çiz ve Gol — Tarayıcıda Hemen Oyna!">
-  <meta property="og:description" content="3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, şutunu vur ve golünü at!">
-  <meta property="og:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Çiz ve Gol — 3D Fizik Futbol Oyunu">
-  <meta name="twitter:description" content="Tarayıcıdan indirmeden tam sürüm oyna!">
-  <meta name="twitter:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
-
-  <!-- iOS / PWA meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Çiz ve Gol">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Çiz ve Gol — 3D Fizik Futbol Oyunu</title>
-  <link rel="manifest" href="manifest.json">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Çiz ve Gol",
+    "alternateName": "Draw & Goal",
+    "genre": ["Sports", "Puzzle", "Physics"],
+    "operatingSystem": ["iOS", "Android", "Web Browser"],
+    "applicationCategory": "GameApplication",
+    "inLanguage": ["tr", "en", "es", "pt", "de", "fr", "ar", "ja", "ko"],
+    "author": { "@type": "Person", "name": "Şahin Dağlı" },
+    "url": "https://sahin1705.github.io/ciz-ve-gol/",
+    "image": "https://sahin1705.github.io/ciz-ve-gol/icon.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #040A12;
-      overflow: hidden;
-      overscroll-behavior: none;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg-deep: #050c16;
+      --bg-mid: #0a1728;
+      --card: rgba(14, 27, 45, 0.82);
+      --card-solid: #0e1b2d;
+      --border: rgba(34, 197, 94, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --emerald: #22c55e;
+      --emerald-bright: #4ade80;
+      --teal: #00d492;
+      --sky: #38bdf8;
+      --gold: #fbbf24;
+      --purple: #a855f7;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius-lg: 24px;
+      --radius-md: 16px;
     }
 
-    #stadium-boot {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 197, 94, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 20%, rgba(56, 189, 248, 0.12), transparent 65%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Broadcast Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 12, 22, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 38%, #0d283a 0%, #06101b 56%, #03070d 100%);
-      color: #f8fafc;
-      transition: opacity 0.45s ease;
-    }
-
-    #stadium-boot.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .boot-logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      box-shadow: 0 0 36px rgba(0, 201, 138, 0.38);
-      border: 1.5px solid rgba(0, 201, 138, 0.55);
-      margin-bottom: 18px;
-      animation: pulseGlow 1.6s ease-in-out infinite;
-    }
-
-    .boot-title {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      margin-bottom: 6px;
-    }
-
-    .boot-sub {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
-
-    .boot-bar {
-      width: 190px;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .boot-bar-fill {
-      width: 45%;
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #00c98a, #38bdf8);
-      animation: slideBar 1.15s ease-in-out infinite;
-    }
-
-    .boot-links {
-      position: fixed;
-      bottom: 12px;
-      display: flex;
+      justify-content: space-between;
       gap: 14px;
-      font-size: 11.5px;
     }
-
-    .boot-links a {
-      color: rgba(148, 163, 184, 0.72);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.02em;
     }
-
-    .boot-links a:hover {
-      color: #00c98a;
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
     }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--emerald-bright); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-nav-play {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #031c0d;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.32);
+      transition: transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-nav-play:hover { transform: translateY(-1px); }
 
-    /* Mobile Portrait Rotate Hint */
-    #portrait-rotate-tip {
-      display: none;
-      position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 9990;
-      background: rgba(7, 19, 34, 0.90);
-      color: #e2e8f0;
-      border: 1px solid rgba(0, 201, 138, 0.45);
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 54px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.13);
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      color: var(--emerald-bright);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       padding: 6px 13px;
       border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px var(--emerald-bright);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 900;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(95deg, #4ade80, #38bdf8 60%, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    /* Primary Play & Store Buttons */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .play-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-hero-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #032010;
+      font-weight: 900;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 15px 26px;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.36);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-hero-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(34, 197, 94, 0.48);
+    }
+    .btn-hero-theater {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-hero-theater:hover {
+      background: rgba(56, 189, 248, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .store-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: #0b1320;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      min-width: 182px;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .store-badge:hover {
+      border-color: var(--emerald-bright);
+      background: #101c2e;
+      transform: translateY(-1px);
+    }
+    .store-badge svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .store-meta { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+    .store-sub { font-size: 10.5px; color: #94a3b8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .store-name { font-size: 15.5px; font-weight: 800; color: #ffffff; }
+
+    /* Interactive Mini Pitch Card */
+    .pitch-card {
+      background: var(--card);
+      border: 1.5px solid rgba(74, 222, 128, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+    .pitch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .pitch-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--emerald-bright);
+    }
+    .ink-pill {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: url('./media/stadium_backdrop_hd.jpg') center/cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      touch-action: none;
+      user-select: none;
+    }
+    #miniPitch {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .pitch-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .pitch-hint {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .pitch-btns { display: flex; gap: 8px; }
+    .btn-mini {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-mini.shoot {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #04210f;
+    }
+
+    /* Key Stats Bar */
+    .stats-strip {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .stat-box {
+      background: rgba(14, 27, 45, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--emerald-bright);
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Generic Sections */
+    section.block { padding: 56px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(25px, 3.2vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Purpose & 3-Step Core Loop */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--emerald-bright);
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .step-card p { font-size: 14.5px; color: #cbd5e1; }
+
+    /* Game Modes Grid */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .mode-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .mode-card.featured {
+      grid-column: span 3;
+      background: linear-gradient(135deg, rgba(16, 45, 35, 0.92), rgba(14, 27, 45, 0.92));
+      border-color: rgba(34, 197, 94, 0.42);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .b-green { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .b-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .b-purple { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .b-gold { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+    .b-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .mode-card h3 { font-size: 18.5px; font-weight: 800; }
+    .mode-card p { font-size: 14px; color: #cbd5e1; }
+
+    /* Mechanics & Jokers Showcase */
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .mech-item {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .mech-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+    .mech-item h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+    .mech-item p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .jokers-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .joker-card {
+      background: rgba(17, 32, 54, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .joker-icon {
+      font-size: 22px;
+      line-height: 1;
+      background: rgba(251, 191, 36, 0.13);
+      padding: 9px;
+      border-radius: 12px;
+    }
+    .joker-card h4 { font-size: 14px; font-weight: 800; color: #fef3c7; }
+    .joker-card p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Interactive Stadium Gallery */
+    .stadium-showcase {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .stadium-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stad-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stad-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #032010;
+      font-weight: 900;
+    }
+    .stadium-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 21 / 9;
+      min-height: 250px;
+      background: #07111e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .stadium-stage img.bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+    .stadium-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(5, 12, 22, 0.88) 0%, rgba(5, 12, 22, 0.35) 55%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 30px;
+    }
+    .stadium-info { max-width: 470px; }
+    .stadium-info h3 { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+    .stadium-info p { font-size: 14px; color: #e2e8f0; margin-bottom: 14px; }
+    .feature-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
       font-size: 11.5px;
       font-weight: 700;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .stadium-striker {
+      height: 82%;
+      max-height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.7));
+    }
+
+    /* Live Leaderboard & Ghost Duel Hub */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+    .hub-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .hub-card h3 {
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .live-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .lb-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+    }
+    .lb-rank {
+      font-weight: 900;
+      color: var(--gold);
+      width: 32px;
+    }
+    .lb-name { font-weight: 700; flex: 1; }
+    .lb-score { font-weight: 800; color: var(--emerald-bright); font-variant-numeric: tabular-nums; }
+
+    .duel-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .duel-input {
+      flex: 1;
+      background: rgba(5, 12, 22, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      outline: none;
+    }
+    .duel-input:focus { border-color: var(--sky); }
+    .btn-duel {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #031524;
+      border: none;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
       white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .creator-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.11);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      font-size: 13px;
+      color: #e9d5ff;
     }
 
-    @media (max-width: 900px) and (orientation: portrait) {
-      #portrait-rotate-tip.menu-active {
-        display: block;
-      }
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--emerald-bright);
+      font-weight: 900;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(0.98); box-shadow: 0 0 26px rgba(0, 201, 138, 0.30); }
-      50% { transform: scale(1.03); box-shadow: 0 0 42px rgba(0, 201, 138, 0.58); }
+    /* Footer */
+    footer.site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(4, 9, 17, 0.9);
+      padding: 36px 0 44px;
     }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--emerald-bright); }
+    .copyright { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 
-    @keyframes slideBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(230%); }
+    /* Modals (Store Notice & Embedded Theater Game) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 8, 15, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #0e1b2d;
+      border: 1.5px solid rgba(74, 222, 128, 0.4);
+      border-radius: 22px;
+      max-width: 450px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+    .modal-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 10px; }
+    .modal-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    .theater-frame-wrap {
+      background: #050c16;
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      border-radius: 20px;
+      width: min(1160px, 96vw);
+      height: min(680px, 88vh);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    }
+    .theater-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #0c1829;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .theater-bar-btns { display: flex; gap: 8px; }
+    #theaterIframe { width: 100%; flex: 1; border: none; background: #000; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .hub-grid { grid-template-columns: 1fr; }
+      .steps-grid, .modes-grid { grid-template-columns: 1fr; }
+      .mode-card.featured { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+      .mech-grid { grid-template-columns: repeat(3, 1fr); }
+      .jokers-bar { grid-template-columns: repeat(2, 1fr); }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stadium-striker { display: none; }
+    }
+    @media (max-width: 520px) {
+      .mech-grid { grid-template-columns: repeat(2, 1fr); }
+      .jokers-bar { grid-template-columns: 1fr; }
+      .store-badge { width: 100%; justify-content: center; }
+      .btn-hero-play, .btn-hero-theater { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
-  <div id="stadium-boot">
-    <img class="boot-logo" src="favicon.png" alt="Çiz ve Gol">
-    <div class="boot-title">ÇİZ VE GOL</div>
-    <div class="boot-sub">3D Stadyum &amp; Fizik Motoru Yükleniyor...</div>
-    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
-    <div class="boot-links">
-      <a href="support.html" target="_blank" rel="noopener">Destek Merkezi</a>
-      <a href="privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a>
+
+  <!-- Official Store & Web Links Configuration -->
+  <script>
+    window.CVG_STORE_LINKS = {
+      webPlayUrl: './play/',
+      // Paste live App Store & Google Play URLs here once store listings go public:
+      appStoreUrl: '',
+      googlePlayUrl: ''
+    };
+  </script>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <img src="./icon.png" alt="Çiz ve Gol İkon" />
+        <span>ÇİZ VE GOL <span class="brand-tag">v1.1.0</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#amac" data-i18n="nav_purpose">Amacı &amp; Oynanış</a></li>
+        <li><a href="#modlar" data-i18n="nav_modes">Oyun Modları</a></li>
+        <li><a href="#mekanikler" data-i18n="nav_mechanics">Mekanikler</a></li>
+        <li><a href="#stadyumlar" data-i18n="nav_stadiums">Stadyumlar</a></li>
+        <li><a href="#arena" data-i18n="nav_arena">Sıralama &amp; Düello</a></li>
+        <li><a href="#sss" data-i18n="nav_faq">SSS</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langSwitch" aria-label="Change Language">🌐 EN</button>
+        <a href="./play/" class="btn-nav-play" data-i18n="nav_play_now">⚽ HEMEN OYNA</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">iOS • ANDROID • WEB TARAYICI — ÇAPRAZ PLATFORM</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_h1_a">Çizgini Çiz, Fiziğe Hükmet,</span><br />
+            <span class="accent" data-i18n="hero_h1_b">Efsane Golü Ağlara Yaz!</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            <strong>Çiz ve Gol</strong>; şansa veya "parayı veren kazanır" duvarlarına değil, tamamen taktik zekâna, geometriye ve falso zamanlamasına dayanan 3D fizik tabanlı futbol bulmaca oyunudur. Parmağınla sahaya rampa ve köprüler çiz, kaleciyi ve engelleri aş, en az mürekkeple 3 yıldızı kap!
+          </p>
+
+          <div class="cta-stack">
+            <div class="play-row">
+              <a href="./play/" class="btn-hero-play" data-i18n="cta_play_web">
+                ⚽ WEB SÜRÜMÜNÜ HEMEN OYNA
+              </a>
+              <button type="button" class="btn-hero-theater" id="openTheaterBtn" data-i18n="cta_play_modal">
+                🖥️ Sayfa İçinde Aç
+              </button>
+            </div>
+
+            <div class="store-row">
+              <a href="#appstore" class="store-badge" id="appStoreBtn" role="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.95 1.07.08 2.17-.52 2.84-1.33z"/>
+                </svg>
+                <span class="store-meta">
+                  <span class="store-sub" data-i18n="store_ios_sub">İndir</span>
+                  <span class="store-name">App Store</span>
+                </span>
+              </a>
+
+              <a href="#googleplay" class="store-badge" id="googlePlayBtn" role="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.61 1.814L13.793 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.56.233-1.07.61-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1.5 1.5 0 0 1 0 2.53l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/>
+                </svg>
+                <span class="store-meta">
+                  <span class="store-sub" data-i18n="store_gp_sub">Edinin</span>
+                  <span class="store-name">Google Play</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Mini-Pitch Demo -->
+        <div class="pitch-card">
+          <div class="pitch-header">
+            <span class="pitch-title" data-i18n="demo_title">✏️ CANLI MİNİ SAHA — ÇİZGİNİ ÇİZ &amp; DENE!</span>
+            <span class="ink-pill" id="demoInkLabel">★★★ %100 Mürekkep</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="miniPitch" width="640" height="400"></canvas>
+          </div>
+          <div class="pitch-controls">
+            <span class="pitch-hint" id="demoStatusText" data-i18n="demo_hint">Parmağınla veya fareyle topun altına rampa çiz!</span>
+            <div class="pitch-btns">
+              <button type="button" class="btn-mini" id="demoResetBtn" data-i18n="demo_clear">↺ Sıfırla</button>
+              <button type="button" class="btn-mini shoot" id="demoShootBtn" data-i18n="demo_shoot">▶ Başlat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">2.500+</div>
+          <div class="stat-lbl" data-i18n="stat_levels">Fizik Doğrulamalı Bölüm</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">7 Mod</div>
+          <div class="stat-lbl" data-i18n="stat_modes">Klasik • Şut • Dikey • Lig • Kupa • Arena</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">32 Dil</div>
+          <div class="stat-lbl" data-i18n="stat_langs">Tam Yerelleştirme &amp; Bulut Eşitleme</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">60–120 FPS</div>
+          <div class="stat-lbl" data-i18n="stat_fps">Gerçek Zamanlı Box2D Fizik Motoru</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Purpose & Core Loop -->
+  <section class="block" id="amac">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="purpose_tag">OYUNUN AMACI &amp; FELSEFESİ</span>
+        <h2 data-i18n="purpose_title">Ezber Değil, Saf Yaratıcılık ve Fizik Zekâsı</h2>
+        <p data-i18n="purpose_desc">
+          Her bölüm tek bir ezber çözüme değil, fizik kurallarıyla senin hayal gücüne açıktır. İster ince bir köprüyle topu aşırt, ister mıknatıs ve trambolinden falso vererek doksana tak!
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1_t">Sahayı ve Zemini Oku</h3>
+          <p data-i18n="step1_d">Çim, buz, kum, kırılabilir cam, trambolin, rüzgâr yönü ve kalecinin devriye açısını analiz et. Her yüzeyin sürtünme ve sekme katsayısı gerçektir.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2_t">En Verimli Çizgiyi Çiz</h3>
+          <p data-i18n="step2_d">Mürekkep çubuğunu idareli kullan! Ne kadar kısa ve akıllıca bir taktik çizgiyle gol atarsan, bölüm sonunda o kadar yüksek yıldız (★★★) ve altın kazanırsın.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3_t">Efsaneni İnşa Et</h3>
+          <p data-i18n="step3_d">Kazandığın altınlarla 50 ikonik formayı, özel fizik efektli topları, HD stadyumları aç; kendi bölümlerini tasarlayıp dünyaya meydan oku!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Modes & Live Events -->
+  <section class="block" id="modlar">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="modes_tag">OYUN MODLARI &amp; CANLI OLAYLAR</span>
+        <h2 data-i18n="modes_title">Tek Oyunda 7 Farklı Futbol Deneyimi</h2>
+        <p data-i18n="modes_desc">İster metroda tek elle dikey kule tırman, ister Sonsuz Lig'de Boss kalecileri devir, ister kendi bölümünü yaratıp telif altını kazan.</p>
+      </div>
+
+      <div class="modes-grid">
+        <div class="mode-card featured">
+          <div>
+            <span class="mode-badge b-green" data-i18n="m_endless_b">🔥 ANA LİG • SINIRSIZ AŞAMA</span>
+            <h3 style="font-size:22px; margin:8px 0;" data-i18n="m_endless_t">Sonsuz Lig &amp; Boss Karşılaşmaları</h3>
+            <p data-i18n="m_endless_d">Hiç bitmeyen prosedürel lig maratonu! Her aşamada saha mekanikleri sertleşir, her 5 maçta bir özel Boss savunması sahaya çıkar ve yüksek altın ödülü kazandırır. Küresel Prestij Sıralaması'nda zirveyi belirleyen ana arenadır.</p>
+          </div>
+          <a href="./play/" class="btn-hero-play" style="flex-shrink:0;" data-i18n="m_endless_cta">Lig Maçına Çık →</a>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-green">1.000 BÖLÜM</span>
+          <h3 data-i18n="m_classic_t">🏟️ Klasik Bulmaca Modu</h3>
+          <p data-i18n="m_classic_d">Adım adım açılan mekaniklerle 1'den 1.000'e uzanan ana kariyer. İlk 15 bölümü tamamen çevrimdışı oynanabilir ve her bölümü 3 yıldız için ayrı ayrı test edilmiştir.</p>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-blue">1.000 BÖLÜM</span>
+          <h3 data-i18n="m_striker_t">⚡ Şut (Striker) Modu</h3>
+          <p data-i18n="m_striker_d">3D futbolcun topun başında! İlk vuruş vektörüyle senin çizdiğin saha içi kavislerin birleştiği yüksek tempolu serbest vuruş bulmacaları.</p>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-purple">500 KULE • 9:16</span>
+          <h3 data-i18n="m_portrait_t">📱 Dikey Kule Modu</h3>
+          <p data-i18n="m_portrait_d">Tek dokunuşla ekran otomatik dikey moda döner! Tek elle oynanabilen çok katlı dikey fizik kulelerinde portal, pinball ve rüzgâr koridorlarını aş.</p>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-gold" data-i18n="m_cup_b">CANLI ETKİNLİKLER</span>
+          <h3 data-i18n="m_cup_t">🏆 Haftalık Kupa &amp; Günlük Maç</h3>
+          <p data-i18n="m_cup_d">Her gün yenilenen +150 Altın ödüllü Günlük Maç ve fırtınalı, yağmurlu, buzlu hava koşullarında oynanan 7 aşamalı Haftalık Kupa turnuvası.</p>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-blue" data-i18n="m_editor_b">YARAT &amp; KAZAN</span>
+          <h3 data-i18n="m_editor_t">🛠️ Bölüm Editörü &amp; Topluluk Arenası</h3>
+          <p data-i18n="m_editor_d">Kendi sahalarını sıfırdan tasarla! Hileli/geçilemez bölüm olmaması için önce kendin gol atarak doğrula, yayınla ve diğer oyuncular oynadıkça telif altını kazan.</p>
+        </div>
+
+        <div class="mode-card">
+          <span class="mode-badge b-red" data-i18n="m_duel_b">VİRAL MEYDAN OKUMA</span>
+          <h3 data-i18n="m_duel_t">⚔️ Hayalet Düello (Ghost Duel)</h3>
+          <p data-i18n="m_duel_d">Attığın efsane golün mürekkep ve süre rekorunu tek linkle paylaş! Arkadaşın veya izleyicin sahada senin hayalet çizgini görerek rekorunu kırmaya çalışsın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field Mechanics & Power-ups -->
+  <section class="block" id="mekanikler">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="mech_tag">SAHA MEKANİKLERİ &amp; JOKERLER</span>
+        <h2 data-i18n="mech_title">Fiziği Lehine Çeviren Dinamik Unsurlar</h2>
+        <p data-i18n="mech_desc">Sahadaki her obje tehlike değil, doğru açıyla kullanıldığında seni 3 yıldıza taşıyan bir fırsattır.</p>
+      </div>
+
+      <div class="mech-grid">
+        <div class="mech-item">
+          <img src="./media/magnet_hd.png" alt="Falso Mıknatısı" loading="lazy" />
+          <h4 data-i18n="mc_mag_t">Falso Mıknatısı</h4>
+          <p data-i18n="mc_mag_d">Manyetik çekim alanıyla topa havada imkânsız kavisler ver.</p>
+        </div>
+        <div class="mech-item">
+          <img src="./media/cannon_hd.png" alt="Topçu Bataryası" loading="lazy" />
+          <h4 data-i18n="mc_can_t">Havan Topu</h4>
+          <p data-i18n="mc_can_d">Topu namluya sok, hedef açısına kilitlenip kaleye mermi gibi ateşle!</p>
+        </div>
+        <div class="mech-item">
+          <img src="./media/fire_ring_hd.png" alt="Ateş Çemberi" loading="lazy" />
+          <h4 data-i18n="mc_fire_t">Ateş Çemberi</h4>
+          <p data-i18n="mc_fire_d">İçinden geçen topa alevli süper hız ve engel kırma gücü kazandırır.</p>
+        </div>
+        <div class="mech-item">
+          <img src="./media/trampoline_hd.png" alt="Trambolin" loading="lazy" />
+          <h4 data-i18n="mc_tramp_t">Trambolin</h4>
+          <p data-i18n="mc_tramp_d">Mürekkep harcamadan yüksek duvarların ve dikenlerin üzerinden aşır.</p>
+        </div>
+        <div class="mech-item">
+          <img src="./media/ufo_hd.png" alt="UFO Sektirici" loading="lazy" />
+          <h4 data-i18n="mc_ufo_t">UFO Sektirici</h4>
+          <p data-i18n="mc_ufo_d">Gökyüzünde devriye gezen UFO kubbesinden sektirip üst ağları bul.</p>
+        </div>
+        <div class="mech-item">
+          <img src="./media/conveyor_hd.png" alt="Konveyör Bant" loading="lazy" />
+          <h4 data-i18n="mc_conv_t">Motorlu Bant</h4>
+          <p data-i18n="mc_conv_d">Topa sürekli yatay ivme kazandırarak dar tünellerden geçirir.</p>
+        </div>
+      </div>
+
+      <div class="jokers-bar">
+        <div class="joker-card">
+          <span class="joker-icon">🖋️</span>
+          <div>
+            <h4 data-i18n="jk_ink_t">Ekstra Mürekkep</h4>
+            <p data-i18n="jk_ink_d">Zorlu sahalarda çizim kapasiteni ve 3 yıldız barajını genişletir.</p>
+          </div>
+        </div>
+        <div class="joker-card">
+          <span class="joker-icon">🧊</span>
+          <div>
+            <h4 data-i18n="jk_frz_t">Kaleci &amp; Engel Dondur</h4>
+            <p data-i18n="jk_frz_d">Kaleciyi ve tüm hareketli engelleri 5.5 saniye boyunca olduğu yerde buz keser!</p>
+          </div>
+        </div>
+        <div class="joker-card">
+          <span class="joker-icon">⏱️</span>
+          <div>
+            <h4 data-i18n="jk_chr_t">Süre Dondur</h4>
+            <p data-i18n="jk_chr_d">Maç sayacını 5.5 saniye durdurur ve hanene +8 saniye ek süre yazar.</p>
+          </div>
+        </div>
+        <div class="joker-card">
+          <span class="joker-icon">🎯</span>
+          <div>
+            <h4 data-i18n="jk_las_t">Lazer Yörünge Rehberi</h4>
+            <p data-i18n="jk_las_d">Topun ilk sekme ve iniş açısını gerçek zamanlı lazer simülasyonuyla gösterir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Stadiums, Characters & Cloud Sync -->
+  <section class="block" id="stadyumlar">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="stad_tag">STADYUMLAR • 50 FORMA • BULUT KAYIT</span>
+        <h2 data-i18n="stad_title">Şampiyonlar Gecesinden Uzay Yörüngesine</h2>
+        <p data-i18n="stad_desc">Erkek ve Kadın 3D futbolcu karakterin, 50 farklı kulüp/milli takım renklerinde forma ve atmosferik HD stadyumlarla tarzını sahaya yansıt.</p>
+      </div>
+
+      <div class="stadium-showcase">
+        <div class="stadium-tabs" id="stadiumTabs">
+          <button type="button" class="stad-tab active" data-img="./media/stadium_backdrop_hd.jpg" data-title-tr="Şampiyonlar Gecesi Arenası" data-title-en="Champions Night Arena" data-desc-tr="Projektörler altında 80.000 kişilik dev koro atmosferi ve kusursuz gece çimi." data-desc-en="80,000 roaring fans under floodlights on a pristine night pitch.">🏟️ Şampiyonlar Gecesi</button>
+          <button type="button" class="stad-tab" data-img="./media/stadium_neon_hd.jpg" data-title-tr="Neon Siber Arena" data-title-en="Neon Cyber Arena" data-desc-tr="Geleceğin siber metropolünde parlayan neon çizgiler ve yüksek kontrastlı gece maçları." data-desc-en="Glowing neon chalk lines inside a futuristic cyberpunk stadium.">⚡ Neon Siber</button>
+          <button type="button" class="stad-tab" data-img="./media/stadium_space_hd.jpg" data-title-tr="Galaktik Yörünge Stadyumu" data-title-en="Galactic Orbit Stadium" data-desc-tr="Dünya manzaralı uzay istasyonu kubbesinde yıldızlararası futbol şöleni." data-desc-en="Interstellar football inside an orbital dome overlooking Earth.">🪐 Galaktik Uzay</button>
+          <button type="button" class="stad-tab" data-img="./media/stadium_volcano_hd.jpg" data-title-tr="Volkanik Krater Sahası" data-title-en="Volcanic Crater Pitch" data-desc-tr="Lav nehirleriyle çevrili yüksek gerilimli final atmosferi." data-desc-en="High-stakes finals surrounded by glowing magma rivers.">🌋 Volkanik Krater</button>
+          <button type="button" class="stad-tab" data-img="./media/stadium_snow_hd.jpg" data-title-tr="Kış Fırtınası &amp; Alp Zirvesi" data-title-en="Winter Blizzard Arena" data-desc-tr="Kar yağışı altında buz zemin mekanikleriyle birleşen kuzey derbisi." data-desc-en="Snowy northern derby paired with slick ice-pitch physics.">❄️ Kış Fırtınası</button>
+          <button type="button" class="stad-tab" data-img="./media/stadium_giza_hd.jpg" data-title-tr="Giza Piramitleri Gün Batımı" data-title-en="Giza Sunset Arena" data-desc-tr="Antik piramitlerin gölgesinde altın saat ışıklandırması ve kum adaları." data-desc-en="Golden-hour football in the shadow of the Great Pyramids.">🏜️ Giza Gün Batımı</button>
+        </div>
+
+        <div class="stadium-stage">
+          <img src="./media/stadium_backdrop_hd.jpg" alt="Stadyum Önizleme" class="bg" id="stadiumPreviewImg" />
+          <div class="stadium-overlay">
+            <div class="stadium-info">
+              <h3 id="stadiumTitle">Şampiyonlar Gecesi Arenası</h3>
+              <p id="stadiumDesc">Projektörler altında 80.000 kişilik dev koro atmosferi ve kusursuz gece çimi.</p>
+              <div class="feature-chips">
+                <span class="chip" data-i18n="chip_chars">♂ Erkek &amp; ♀ Kadın 3D Karakter</span>
+                <span class="chip" data-i18n="chip_kits">👕 50 Özel Forma</span>
+                <span class="chip" data-i18n="chip_cloud">☁️ Apple • Google • E-posta Bulut Kayıt</span>
+                <span class="chip" data-i18n="chip_sec">🛡️ Donanım Zırhlı Hile Koruması</span>
+              </div>
+            </div>
+            <img src="./media/striker_kick_3d.png" alt="3D Futbolcu" class="stadium-striker" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Leaderboard & Ghost Duel Launcher -->
+  <section class="block" id="arena">
+    <div class="container">
+      <div class="hub-grid">
+        <!-- Live Supabase Leaderboard -->
+        <div class="hub-card">
+          <h3>
+            <span data-i18n="lb_title">🏆 Canlı Küresel Prestij Sıralaması</span>
+            <span class="live-pill" data-i18n="lb_live">● CANLI VERİ</span>
+          </h3>
+          <p style="font-size:13.5px; color:var(--muted);" data-i18n="lb_sub">
+            Bot veya sahte isim yok — doğrudan Supabase bulut sunucusundan gerçek oyuncuların anlık prestij puanları.
+          </p>
+          <div class="lb-list" id="liveLeaderboard">
+            <div class="lb-row">
+              <span class="lb-name" style="color:var(--muted);" data-i18n="lb_loading">Canlı sıralama yükleniyor...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ghost Duel Code Launcher & Streamer Box -->
+        <div class="hub-card">
+          <h3>
+            <span data-i18n="duel_box_title">⚔️ Hayalet Düelloya Katıl</span>
+          </h3>
+          <p style="font-size:13.5px; color:var(--muted);" data-i18n="duel_box_sub">
+            Bir arkadaşından veya yayıncıdan düello kodu mu aldın? Kodu aşağıya gir ve saniyesinde onun hayalet çizgisine karşı sahaya çık!
+          </p>
+          <form class="duel-form" id="duelForm">
+            <input
+              type="text"
+              class="duel-input"
+              id="duelCodeInput"
+              placeholder="Örn: K8X9M2 veya düello linki..."
+              maxlength="180"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-duel" data-i18n="duel_go_btn">Düelloyu Aç →</button>
+          </form>
+
+          <div class="creator-box">
+            <strong data-i18n="streamer_t">🎥 Yayıncılar &amp; İçerik Üreticileri İçin:</strong>
+            <p style="margin-top:4px;" data-i18n="streamer_d">
+              YouTube, Twitch, TikTok ve Kick yayınlarında Çiz ve Gol'ü telif kısıtlaması olmadan özgürce oynayabilir, izleyicilerinize canlı <strong>Hayalet Düello</strong> linkleri veya kendi tasarladığınız <strong>Editör Bölümlerini</strong> atarak kapışabilirsiniz! (5. bölümden sonra ipucu yoktur — tamamen bilek ve beyin gücü!)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="block" id="sss">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="faq_tag">MERAK EDİLENLER</span>
+        <h2 data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="fq1_q">Oyun ücretsiz mi ve ilk bölümler internetsiz oynanabilir mi?</summary>
+          <p data-i18n="fq1_a">Evet! Çiz ve Gol tamamen ücretsizdir. Oyuna yeni başlayanlar ilk 15 bölümü uçakta veya metroda tamamen internetsiz oynayabilir. Sonraki aşamalarda liderlik tablosu, etkinlikler ve oturum güvenliği için akıllı çevrimiçi doğrulama (20 dakika / 5 maç bağlantı kopma toleransıyla birlikte) devreye girer.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="fq2_q">İlerlememi telefonum (iOS / Android) ve Web arasında nasıl eşitlerim?</summary>
+          <p data-i18n="fq2_a">Oyun içi Ayarlar (⚙️) menüsünden Apple ile Giriş, Google ile Giriş veya E-posta Tek Kullanımlık Kod (OTP) ile saniyeler içinde oturum açabilir; altınlarını, yıldızlarını, formalarını ve kariyerini tüm cihazların arasında bulutta otomatik eşitleyebilirsin.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="fq3_q">Bölümlerde ipucu var mı? Hileye karşı nasıl korunuyor?</summary>
+          <p data-i18n="fq3_a">Oyunun rekabetçi ruhunu korumak için yalnızca her modun ilk 5 öğretici bölümünde isteğe bağlı ipucu bulunur; 6. bölümden itibaren tüm çözümler oyuncunun kendi zekâsına bırakılmıştır. Kayıt verileri donanım tabanlı AES-256-GCM kasası ve sunucu doğrulamalarıyla korunur.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="fq4_q">Hesabımı ve bulut verilerimi istediğim an silebilir miyim?</summary>
+          <p data-i18n="fq4_a">Evet. Ayarlar (⚙️) &gt; Hesabı ve Bulut Kaydını Sil düğmesiyle hiçbir ek yazışmaya gerek kalmadan bulut hesabını ve tüm verilerini anında kalıcı olarak silebilirsin.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="#top" class="brand" style="font-size:17px;">
+            <img src="./icon.png" alt="Çiz ve Gol" style="width:34px;height:34px;" />
+            <span>ÇİZ VE GOL</span>
+          </a>
+          <p class="copyright" data-i18n="footer_copy">© 2026 Şahin Dağlı • Çiz ve Gol (Draw &amp; Goal). Tüm hakları saklıdır.</p>
+        </div>
+        <div class="footer-links">
+          <a href="./play/" data-i18n="ft_play">⚽ Web'de Oyna</a>
+          <a href="./support.html" data-i18n="ft_support">🛠️ Destek Merkezi</a>
+          <a href="./privacy.html" data-i18n="ft_privacy">🔒 Gizlilik Politikası</a>
+          <a href="mailto:sadg7561@gmail.com">✉️ sadg7561@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Store Status Modal (shown when store listing URL is not yet pasted) -->
+  <div class="modal-backdrop" id="storeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="storeModalTitle">📲 Mobil Mağaza Yayını</h3>
+      <p id="storeModalDesc">
+        Çiz ve Gol mobil sürümü mağaza yayın sürecindedir! Beklemeden hemen şimdi tarayıcında tam sürümü oynayabilir ve Google / E-posta bulut hesabınla kaydettiğin tüm ilerlemeni mağaza açıldığı an telefonuna aktarabilirsin.
+      </p>
+      <div class="modal-actions">
+        <a href="./play/" class="btn-hero-play" style="font-size:14px;padding:12px 20px;" data-i18n="modal_play_btn">⚽ Web'de Hemen Başla</a>
+        <button type="button" class="lang-btn" id="closeStoreModal" style="padding:12px 16px;" data-i18n="modal_close_btn">Kapat</button>
+      </div>
     </div>
   </div>
 
-  <div id="portrait-rotate-tip" class="menu-active">🔄 En iyi deneyim için telefonu yatay çevir</div>
+  <!-- Embedded Theater Web Game Modal -->
+  <div class="modal-backdrop" id="theaterModal" role="dialog" aria-modal="true">
+    <div class="theater-frame-wrap">
+      <div class="theater-bar">
+        <span>⚽ ÇİZ VE GOL — CANLI WEB SÜRÜMÜ</span>
+        <div class="theater-bar-btns">
+          <a href="./play/" class="btn-mini shoot" style="text-decoration:none;" data-i18n="th_full">⛶ Tam Sayfa Aç</a>
+          <button type="button" class="btn-mini" id="closeTheaterBtn" data-i18n="modal_close_btn">✕ Kapat</button>
+        </div>
+      </div>
+      <iframe id="theaterIframe" title="Çiz ve Gol Web Oyunu" allow="autoplay; fullscreen"></iframe>
+    </div>
+  </div>
 
   <script>
-    window.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-    });
-    window.addEventListener('flutter-first-frame', function () {
-      var boot = document.getElementById('stadium-boot');
-      if (boot) {
-        boot.classList.add('hidden');
-        setTimeout(function () {
-          if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
-        }, 500);
+    // =========================================================================
+    // 1. BILINGUAL TR / EN DICTIONARY
+    // =========================================================================
+    var I18N = {
+      tr: {
+        nav_purpose: 'Amacı & Oynanış',
+        nav_modes: 'Oyun Modları',
+        nav_mechanics: 'Mekanikler',
+        nav_stadiums: 'Stadyumlar',
+        nav_arena: 'Sıralama & Düello',
+        nav_faq: 'SSS',
+        nav_play_now: '⚽ HEMEN OYNA',
+        hero_badge: 'iOS • ANDROID • WEB TARAYICI — ÇAPRAZ PLATFORM',
+        hero_h1_a: 'Çizgini Çiz, Fiziğe Hükmet,',
+        hero_h1_b: 'Efsane Golü Ağlara Yaz!',
+        hero_lead: '<strong>Çiz ve Gol</strong>; şansa veya "parayı veren kazanır" duvarlarına değil, tamamen taktik zekâna, geometriye ve falso zamanlamasına dayanan 3D fizik tabanlı futbol bulmaca oyunudur. Parmağınla sahaya rampa ve köprüler çiz, kaleciyi ve engelleri aş, en az mürekkeple 3 yıldızı kap!',
+        cta_play_web: '⚽ WEB SÜRÜMÜNÜ HEMEN OYNA',
+        cta_play_modal: '🖥️ Sayfa İçinde Aç',
+        store_ios_sub: 'İndir',
+        store_gp_sub: 'Edinin',
+        demo_title: '✏️ CANLI MİNİ SAHA — ÇİZGİNİ ÇİZ & DENE!',
+        demo_hint: 'Parmağınla veya fareyle topun altına rampa çiz!',
+        demo_clear: '↺ Sıfırla',
+        demo_shoot: '▶ Başlat',
+        stat_levels: 'Fizik Doğrulamalı Bölüm',
+        stat_modes: 'Klasik • Şut • Dikey • Lig • Kupa • Arena',
+        stat_langs: 'Tam Yerelleştirme & Bulut Eşitleme',
+        stat_fps: 'Gerçek Zamanlı Box2D Fizik Motoru',
+        purpose_tag: 'OYUNUN AMACI & FELSEFESİ',
+        purpose_title: 'Ezber Değil, Saf Yaratıcılık ve Fizik Zekâsı',
+        purpose_desc: 'Her bölüm tek bir ezber çözüme değil, fizik kurallarıyla senin hayal gücüne açıktır. İster ince bir köprüyle topu aşırt, ister mıknatıs ve trambolinden falso vererek doksana tak!',
+        step1_t: 'Sahayı ve Zemini Oku',
+        step1_d: 'Çim, buz, kum, kırılabilir cam, trambolin, rüzgâr yönü ve kalecinin devriye açısını analiz et. Her yüzeyin sürtünme ve sekme katsayısı gerçektir.',
+        step2_t: 'En Verimli Çizgiyi Çiz',
+        step2_d: 'Mürekkep çubuğunu idareli kullan! Ne kadar kısa ve akıllıca bir taktik çizgiyle gol atarsan, bölüm sonunda o kadar yüksek yıldız (★★★) ve altın kazanırsın.',
+        step3_t: 'Efsaneni İnşa Et',
+        step3_d: 'Kazandığın altınlarla 50 ikonik formayı, özel fizik efektli topları, HD stadyumları aç; kendi bölümlerini tasarlayıp dünyaya meydan oku!',
+        modes_tag: 'OYUN MODLARI & CANLI OLAYLAR',
+        modes_title: 'Tek Oyunda 7 Farklı Futbol Deneyimi',
+        modes_desc: 'İster metroda tek elle dikey kule tırman, ister Sonsuz Lig\'de Boss kalecileri devir, ister kendi bölümünü yaratıp telif altını kazan.',
+        m_endless_b: '🔥 ANA LİG • SINIRSIZ AŞAMA',
+        m_endless_t: 'Sonsuz Lig & Boss Karşılaşmaları',
+        m_endless_d: 'Hiç bitmeyen prosedürel lig maratonu! Her aşamada saha mekanikleri sertleşir, her 5 maçta bir özel Boss savunması sahaya çıkar ve yüksek altın ödülü kazandırır. Küresel Prestij Sıralaması\'nda zirveyi belirleyen ana arenadır.',
+        m_endless_cta: 'Lig Maçına Çık →',
+        m_classic_t: '🏟️ Klasik Bulmaca Modu',
+        m_classic_d: 'Adım adım açılan mekaniklerle 1\'den 1.000\'e uzanan ana kariyer. İlk 15 bölümü tamamen çevrimdışı oynanabilir ve her bölümü 3 yıldız için ayrı ayrı test edilmiştir.',
+        m_striker_t: '⚡ Şut (Striker) Modu',
+        m_striker_d: '3D futbolcun topun başında! İlk vuruş vektörüyle senin çizdiğin saha içi kavislerin birleştiği yüksek tempolu serbest vuruş bulmacaları.',
+        m_portrait_t: '📱 Dikey Kule Modu',
+        m_portrait_d: 'Tek dokunuşla ekran otomatik dikey moda döner! Tek elle oynanabilen çok katlı dikey fizik kulelerinde portal, pinball ve rüzgâr koridorlarını aş.',
+        m_cup_b: 'CANLI ETKİNLİKLER',
+        m_cup_t: '🏆 Haftalık Kupa & Günlük Maç',
+        m_cup_d: 'Her gün yenilenen +150 Altın ödüllü Günlük Maç ve fırtınalı, yağmurlu, buzlu hava koşullarında oynanan 7 aşamalı Haftalık Kupa turnuvası.',
+        m_editor_b: 'YARAT & KAZAN',
+        m_editor_t: '🛠️ Bölüm Editörü & Topluluk Arenası',
+        m_editor_d: 'Kendi sahalarını sıfırdan tasarla! Hileli/geçilemez bölüm olmaması için önce kendin gol atarak doğrula, yayınla ve diğer oyuncular oynadıkça telif altını kazan.',
+        m_duel_b: 'VİRAL MEYDAN OKUMA',
+        m_duel_t: '⚔️ Hayalet Düello (Ghost Duel)',
+        m_duel_d: 'Attığın efsane golün mürekkep ve süre rekorunu tek linkle paylaş! Arkadaşın veya izleyicin sahada senin hayalet çizgini görerek rekorunu kırmaya çalışsın.',
+        mech_tag: 'SAHA MEKANİKLERİ & JOKERLER',
+        mech_title: 'Fiziği Lehine Çeviren Dinamik Unsurlar',
+        mech_desc: 'Sahadaki her obje tehlike değil, doğru açıyla kullanıldığında seni 3 yıldıza taşıyan bir fırsattır.',
+        mc_mag_t: 'Falso Mıknatısı',
+        mc_mag_d: 'Manyetik çekim alanıyla topa havada imkânsız kavisler ver.',
+        mc_can_t: 'Havan Topu',
+        mc_can_d: 'Topu namluya sok, hedef açısına kilitlenip kaleye mermi gibi ateşle!',
+        mc_fire_t: 'Ateş Çemberi',
+        mc_fire_d: 'İçinden geçen topa alevli süper hız ve engel kırma gücü kazandırır.',
+        mc_tramp_t: 'Trambolin',
+        mc_tramp_d: 'Mürekkep harcamadan yüksek duvarların ve dikenlerin üzerinden aşır.',
+        mc_ufo_t: 'UFO Sektirici',
+        mc_ufo_d: 'Gökyüzünde devriye gezen UFO kubbesinden sektirip üst ağları bul.',
+        mc_conv_t: 'Motorlu Bant',
+        mc_conv_d: 'Topa sürekli yatay ivme kazandırarak dar tünellerden geçirir.',
+        jk_ink_t: 'Ekstra Mürekkep',
+        jk_ink_d: 'Zorlu sahalarda çizim kapasiteni ve 3 yıldız barajını genişletir.',
+        jk_frz_t: 'Kaleci & Engel Dondur',
+        jk_frz_d: 'Kaleciyi ve tüm hareketli engelleri 5.5 saniye boyunca olduğu yerde buz keser!',
+        jk_chr_t: 'Süre Dondur',
+        jk_chr_d: 'Maç sayacını 5.5 saniye durdurur ve hanene +8 saniye ek süre yazar.',
+        jk_las_t: 'Lazer Yörünge Rehberi',
+        jk_las_d: 'Topun ilk sekme ve iniş açısını gerçek zamanlı lazer simülasyonuyla gösterir.',
+        stad_tag: 'STADYUMLAR • 50 FORMA • BULUT KAYIT',
+        stad_title: 'Şampiyonlar Gecesinden Uzay Yörüngesine',
+        stad_desc: 'Erkek ve Kadın 3D futbolcu karakterin, 50 farklı kulüp/milli takım renklerinde forma ve atmosferik HD stadyumlarla tarzını sahaya yansıt.',
+        chip_chars: '♂ Erkek & ♀ Kadın 3D Karakter',
+        chip_kits: '👕 50 Özel Forma',
+        chip_cloud: '☁️ Apple • Google • E-posta Bulut Kayıt',
+        chip_sec: '🛡️ Donanım Zırhlı Hile Koruması',
+        lb_title: '🏆 Canlı Küresel Prestij Sıralaması',
+        lb_live: '● CANLI VERİ',
+        lb_sub: 'Bot veya sahte isim yok — doğrudan Supabase bulut sunucusundan gerçek oyuncuların anlık prestij puanları.',
+        lb_loading: 'Canlı sıralama yükleniyor...',
+        duel_box_title: '⚔️ Hayalet Düelloya Katıl',
+        duel_box_sub: 'Bir arkadaşından veya yayıncıdan düello kodu mu aldın? Kodu aşağıya gir ve saniyesinde onun hayalet çizgisine karşı sahaya çık!',
+        duel_go_btn: 'Düelloyu Aç →',
+        streamer_t: '🎥 Yayıncılar & İçerik Üreticileri İçin:',
+        streamer_d: 'YouTube, Twitch, TikTok ve Kick yayınlarında Çiz ve Gol\'ü telif kısıtlaması olmadan özgürce oynayabilir, izleyicilerinize canlı <strong>Hayalet Düello</strong> linkleri veya kendi tasarladığınız <strong>Editör Bölümlerini</strong> atarak kapışabilirsiniz! (5. bölümden sonra ipucu yoktur — tamamen bilek ve beyin gücü!)',
+        faq_tag: 'MERAK EDİLENLER',
+        faq_title: 'Sıkça Sorulan Sorular',
+        fq1_q: 'Oyun ücretsiz mi ve ilk bölümler internetsiz oynanabilir mi?',
+        fq1_a: 'Evet! Çiz ve Gol tamamen ücretsizdir. Oyuna yeni başlayanlar ilk 15 bölümü uçakta veya metroda tamamen internetsiz oynayabilir. Sonraki aşamalarda liderlik tablosu, etkinlikler ve oturum güvenliği için akıllı çevrimiçi doğrulama (20 dakika / 5 maç bağlantı kopma toleransıyla birlikte) devreye girer.',
+        fq2_q: 'İlerlememi telefonum (iOS / Android) ve Web arasında nasıl eşitlerim?',
+        fq2_a: 'Oyun içi Ayarlar (⚙️) menüsünden Apple ile Giriş, Google ile Giriş veya E-posta Tek Kullanımlık Kod (OTP) ile saniyeler içinde oturum açabilir; altınlarını, yıldızlarını, formalarını ve kariyerini tüm cihazların arasında bulutta otomatik eşitleyebilirsin.',
+        fq3_q: 'Bölümlerde ipucu var mı? Hileye karşı nasıl korunuyor?',
+        fq3_a: 'Oyunun rekabetçi ruhunu korumak için yalnızca her modun ilk 5 öğretici bölümünde isteğe bağlı ipucu bulunur; 6. bölümden itibaren tüm çözümler oyuncunun kendi zekâsına bırakılmıştır. Kayıt verileri donanım tabanlı AES-256-GCM kasası ve sunucu doğrulamalarıyla korunur.',
+        fq4_q: 'Hesabımı ve bulut verilerimi istediğim an silebilir miyim?',
+        fq4_a: 'Evet. Ayarlar (⚙️) > Hesabı ve Bulut Kaydını Sil düğmesiyle hiçbir ek yazışmaya gerek kalmadan bulut hesabını ve tüm verilerini anında kalıcı olarak silebilirsin.',
+        footer_copy: '© 2026 Şahin Dağlı • Çiz ve Gol (Draw & Goal). Tüm hakları saklıdır.',
+        ft_play: '⚽ Web\'de Oyna',
+        ft_support: '🛠️ Destek Merkezi',
+        ft_privacy: '🔒 Gizlilik Politikası',
+        modal_play_btn: '⚽ Web\'de Hemen Başla',
+        modal_close_btn: 'Kapat',
+        th_full: '⛶ Tam Sayfa Aç'
+      },
+      en: {
+        nav_purpose: 'How It Works',
+        nav_modes: 'Game Modes',
+        nav_mechanics: 'Mechanics',
+        nav_stadiums: 'Stadiums',
+        nav_arena: 'Leaderboard & Duels',
+        nav_faq: 'FAQ',
+        nav_play_now: '⚽ PLAY NOW',
+        hero_badge: 'iOS • ANDROID • WEB BROWSER — CROSS-PLATFORM',
+        hero_h1_a: 'Draw Your Line, Master Physics,',
+        hero_h1_b: 'Score the Legendary Goal!',
+        hero_lead: '<strong>Draw &amp; Goal (Çiz ve Gol)</strong> is a skill-driven 3D physics &amp; tactical drawing soccer puzzle game with zero pay-to-win walls. Sketch ramps, bridges, and curve corridors right on the pitch, outsmart goalkeepers and dynamic hazards, and claim 3 stars with minimum ink!',
+        cta_play_web: '⚽ PLAY FULL WEB VERSION NOW',
+        cta_play_modal: '🖥️ Play Inline',
+        store_ios_sub: 'Download on the',
+        store_gp_sub: 'Get it on',
+        demo_title: '✏️ LIVE MINI PITCH — DRAW & TRY IT!',
+        demo_hint: 'Drag with finger or mouse to draw a ramp under the ball!',
+        demo_clear: '↺ Reset',
+        demo_shoot: '▶ Launch',
+        stat_levels: 'Physics-Verified Levels',
+        stat_modes: 'Classic • Striker • Tower • League • Cup • Arena',
+        stat_langs: 'Full Localization & Cloud Sync',
+        stat_fps: 'Real-Time Box2D Physics Engine',
+        purpose_tag: 'CORE PURPOSE & PHILOSOPHY',
+        purpose_title: 'Pure Creativity & Physics IQ — Never Scripted',
+        purpose_desc: 'Every stage is an open physics sandbox rather than a rigid single answer. Chip over walls, curve around magnets, or bounce off trampolines into the top corner!',
+        step1_t: 'Read the Pitch & Surface',
+        step1_d: 'Analyze grass, slick ice, sand traps, breakable glass, wind vectors, and goalkeeper patrol timing — each surface runs authentic physics.',
+        step2_t: 'Draw the Smartest Line',
+        step2_d: 'Manage your ink budget! Shorter, smarter tactical lines earn higher star ratings (★★★) and bigger gold payouts.',
+        step3_t: 'Build Your Legacy',
+        step3_d: 'Unlock 50 iconic kits, custom balls, and HD stadiums — then craft your own levels in the Editor and challenge the world!',
+        modes_tag: 'GAME MODES & LIVE EVENTS',
+        modes_title: '7 Distinct Football Modes in One Game',
+        modes_desc: 'Climb vertical towers one-handed on the go, defeat Boss keepers in Endless League, or earn creator royalties in Community Arena.',
+        m_endless_b: '🔥 FLAGSHIP • INFINITE STAGES',
+        m_endless_t: 'Endless League & Boss Showdowns',
+        m_endless_d: 'An infinite procedural marathon where difficulty scales every match and special Boss defenses appear every 5 stages for bonus gold and Global Prestige Rank.',
+        m_endless_cta: 'Enter Endless League →',
+        m_classic_t: '🏟️ Classic Puzzle (1,000 Levels)',
+        m_classic_d: 'The core 1,000-stage campaign. The first 15 levels play 100% offline, and every stage is solver-verified for 3 stars.',
+        m_striker_t: '⚡ Striker Mode (1,000 Levels)',
+        m_striker_d: 'Your 3D footballer takes the kick! Combine initial shot velocity with mid-air drawn deflection ramps.',
+        m_portrait_t: '📱 Portrait Tower (500 Towers)',
+        m_portrait_d: 'Automatically rotates to 9:16 vertical mode for one-handed play through multi-floor portal and pinball towers.',
+        m_cup_b: 'LIVE EVENTS',
+        m_cup_t: '🏆 Weekly Weather Cup & Daily Match',
+        m_cup_d: 'A fresh +150 Gold Daily Match every 24h plus a 7-stage Weekly Cup played across wind, rain, and blizzard conditions.',
+        m_editor_b: 'CREATE & EARN',
+        m_editor_t: '🛠️ Level Editor & Community Arena',
+        m_editor_d: 'Build custom stages, beat them yourself first to prove they are solvable, publish globally, and earn gold royalties as others play!',
+        m_duel_b: 'VIRAL CHALLENGE',
+        m_duel_t: '⚔️ Ghost Duels',
+        m_duel_d: 'Share your winning ink & time record via a single link! Friends race directly against your ghost line on the pitch.',
+        mech_tag: 'PITCH MECHANICS & JOKERS',
+        mech_title: 'Dynamic Elements That Bend Physics Your Way',
+        mech_desc: 'Every gadget on the pitch can become a 3-star shortcut when angled right.',
+        mc_mag_t: 'Curve Magnet',
+        mc_mag_d: 'Bend the ball mid-flight around walls using magnetic pull.',
+        mc_can_t: 'Mortar Cannon',
+        mc_can_d: 'Drop the ball in and blast a high-velocity shot toward the net!',
+        mc_fire_t: 'Fire Turbo Ring',
+        mc_fire_d: 'Ignites the ball with blazing speed and obstacle-smashing force.',
+        mc_tramp_t: 'Bounce Pad',
+        mc_tramp_d: 'Vault over tall barriers and spike pits using zero ink.',
+        mc_ufo_t: 'UFO Deflector',
+        mc_ufo_d: 'Bank shots off patrolling aerial UFO domes into the upper net.',
+        mc_conv_t: 'Conveyor Belt',
+        mc_conv_d: 'Drives continuous horizontal momentum through tight corridors.',
+        jk_ink_t: 'Extra Ink',
+        jk_ink_d: 'Expands your drawing capacity and 3-star threshold on tough stages.',
+        jk_frz_t: 'Freeze Keeper & Obstacles',
+        jk_frz_d: 'Freezes the goalkeeper and all moving obstacles solid for 5.5 seconds!',
+        jk_chr_t: 'Chrono Freeze',
+        jk_chr_d: 'Halts the match countdown for 5.5s and adds +8 bonus seconds.',
+        jk_las_t: 'Laser Trajectory Guide',
+        jk_las_d: 'Projects real-time bounce and landing vectors before launch.',
+        stad_tag: 'STADIUMS • 50 KITS • CLOUD SAVE',
+        stad_title: 'From Champions Night to Orbital Space',
+        stad_desc: 'Choose Male or Female 3D athletes, 50 club & national kits, and HD stadiums synced across all devices.',
+        chip_chars: '♂ Male & ♀ Female 3D Athletes',
+        chip_kits: '👕 50 Custom Kits',
+        chip_cloud: '☁️ Apple • Google • Email Cloud Sync',
+        chip_sec: '🛡️ Hardware-Backed Anti-Tamper',
+        lb_title: '🏆 Live Global Prestige Leaderboard',
+        lb_live: '● LIVE DATA',
+        lb_sub: 'Zero bots or fake names — real player prestige scores streamed live from Supabase.',
+        lb_loading: 'Loading live leaderboard...',
+        duel_box_title: '⚔️ Join a Ghost Duel',
+        duel_box_sub: 'Got a duel code or link from a friend or streamer? Enter it below to challenge their ghost replay immediately!',
+        duel_go_btn: 'Launch Duel →',
+        streamer_t: '🎥 For Streamers & Content Creators:',
+        streamer_d: 'Stream Draw &amp; Goal freely on YouTube, Twitch, TikTok, and Kick with zero copyright worries — drop live <strong>Ghost Duel</strong> links or custom <strong>Editor Levels</strong> in chat to battle viewers! (Zero hints past Level 5!)',
+        faq_tag: 'QUESTIONS & ANSWERS',
+        faq_title: 'Frequently Asked Questions',
+        fq1_q: 'Is the game free and can I play offline?',
+        fq1_a: 'Yes! Draw & Goal is free to play. New players can enjoy the first 15 progression levels 100% offline. Beyond level 15, smart online session verification keeps leaderboards and events fair while granting a 20-minute / 5-match signal-drop grace window.',
+        fq2_q: 'How do I sync progress across iOS, Android, and Web?',
+        fq2_a: 'Open Settings (⚙️) in-game and sign in with Apple, Google, or Email One-Time Code (OTP) to sync coins, stars, kits, and career progress across every platform.',
+        fq3_q: 'Are there level hints? How is fair play protected?',
+        fq3_a: 'Only the first 5 tutorial levels per mode offer optional button-triggered hints; from level 6 onward every goal is 100% player skill. Saves are protected by hardware AES-256-GCM vaults and server checks.',
+        fq4_q: 'Can I permanently delete my account and cloud data anytime?',
+        fq4_a: 'Yes. Tap Settings (⚙️) > Delete Account & Cloud Data inside the app at any time for instant, permanent removal.',
+        footer_copy: '© 2026 Şahin Dağlı • Çiz ve Gol (Draw & Goal). All rights reserved.',
+        ft_play: '⚽ Play on Web',
+        ft_support: '🛠️ Support Center',
+        ft_privacy: '🔒 Privacy Policy',
+        modal_play_btn: '⚽ Play Web Version Now',
+        modal_close_btn: 'Close',
+        th_full: '⛶ Open Fullscreen'
       }
-      setTimeout(function () {
-        var tip = document.getElementById('portrait-rotate-tip');
-        if (tip) tip.classList.remove('menu-active');
-      }, 6500);
+    };
+
+    var currentLang = 'tr';
+    var langBtn = document.getElementById('langSwitch');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      langBtn.textContent = lang === 'tr' ? '🌐 EN' : '🌐 TR';
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      var activeTab = document.querySelector('.stad-tab.active');
+      if (activeTab) updateStadiumFromTab(activeTab);
+      document.getElementById('duelCodeInput').placeholder =
+        lang === 'tr' ? 'Örn: K8X9M2 veya düello linki...' : 'e.g. K8X9M2 or duel URL...';
+      updateInkLabel();
+    }
+
+    langBtn.addEventListener('click', function () {
+      applyLanguage(currentLang === 'tr' ? 'en' : 'tr');
     });
+
+    // =========================================================================
+    // 2. STORE BUTTONS & THEATER MODAL
+    // =========================================================================
+    var storeModal = document.getElementById('storeModal');
+    function openStoreNotice(platformName, configuredUrl) {
+      if (configuredUrl && configuredUrl.trim().length > 4) {
+        window.open(configuredUrl.trim(), '_blank', 'noopener');
+        return;
+      }
+      var titleEl = document.getElementById('storeModalTitle');
+      var descEl = document.getElementById('storeModalDesc');
+      if (currentLang === 'tr') {
+        titleEl.textContent = '📲 ' + platformName + ' Sürümü';
+        descEl.textContent = platformName + ' mağaza sayfası yayın onay sürecindedir! Beklemeden hemen şimdi Web sürümünde oynamaya başlayabilir; Google, Apple veya E-posta bulut kaydıyla tüm ilerlemeni mobil uygulama açıldığı an telefonuna aktarabilirsin.';
+      } else {
+        titleEl.textContent = '📲 ' + platformName + ' Release';
+        descEl.textContent = 'The official ' + platformName + ' listing is finalizing store review! Jump into the full Web version right now and sign in with Cloud Save to carry 100% of your progress to mobile.';
+      }
+      storeModal.classList.add('open');
+    }
+
+    document.getElementById('appStoreBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      openStoreNotice('App Store (iOS)', window.CVG_STORE_LINKS.appStoreUrl);
+    });
+    document.getElementById('googlePlayBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      openStoreNotice('Google Play (Android)', window.CVG_STORE_LINKS.googlePlayUrl);
+    });
+    document.getElementById('closeStoreModal').addEventListener('click', function () {
+      storeModal.classList.remove('open');
+    });
+    storeModal.addEventListener('click', function (e) {
+      if (e.target === storeModal) storeModal.classList.remove('open');
+    });
+
+    var theaterModal = document.getElementById('theaterModal');
+    var theaterIframe = document.getElementById('theaterIframe');
+    document.getElementById('openTheaterBtn').addEventListener('click', function () {
+      if (!theaterIframe.src || theaterIframe.src === 'about:blank') {
+        theaterIframe.src = './play/';
+      }
+      theaterModal.classList.add('open');
+    });
+    document.getElementById('closeTheaterBtn').addEventListener('click', function () {
+      theaterModal.classList.remove('open');
+      theaterIframe.src = 'about:blank';
+    });
+
+    // =========================================================================
+    // 3. STADIUM GALLERY SWITCHER
+    // =========================================================================
+    function updateStadiumFromTab(tab) {
+      document.getElementById('stadiumPreviewImg').src = tab.getAttribute('data-img');
+      document.getElementById('stadiumTitle').textContent =
+        tab.getAttribute(currentLang === 'tr' ? 'data-title-tr' : 'data-title-en');
+      document.getElementById('stadiumDesc').textContent =
+        tab.getAttribute(currentLang === 'tr' ? 'data-desc-tr' : 'data-desc-en');
+    }
+    document.querySelectorAll('.stad-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.stad-tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        updateStadiumFromTab(tab);
+      });
+    });
+
+    // =========================================================================
+    // 4. GHOST DUEL LAUNCHER
+    // =========================================================================
+    document.getElementById('duelForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = (document.getElementById('duelCodeInput').value || '').trim();
+      if (!raw) return;
+      var code = raw;
+      var match = raw.match(/[?&]duel=([^&#\s]+)/i);
+      if (match && match[1]) {
+        code = decodeURIComponent(match[1]);
+      }
+      window.location.href = './play/?duel=' + encodeURIComponent(code.trim());
+    });
+
+    // =========================================================================
+    // 5. LIVE SUPABASE GLOBAL LEADERBOARD (100% REAL PLAYERS, ZERO BOTS)
+    // =========================================================================
+    (function loadLiveLeaderboard() {
+      var url = 'https://eymvrwlezxsyxfbuhnrl.supabase.co/rest/v1/global_leaderboard?select=display_name,prestige_score,total_stars,endless_stage&order=prestige_score.desc&limit=8';
+      var key = 'sb_publishable_tvIujqTtHOhs-x0K9ZYPKA_1m6mzmLD';
+      fetch(url, {
+        headers: { 'apikey': key, 'Authorization': 'Bearer ' + key }
+      })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          var box = document.getElementById('liveLeaderboard');
+          if (!Array.isArray(rows) || rows.length === 0) {
+            box.innerHTML = '<div class="lb-row"><span class="lb-name">' +
+              (currentLang === 'tr'
+                ? 'İlk resmi sezon sıralaması açık — oynayıp zirveye adını yazdır!'
+                : 'Season leaderboard is open — play now to claim #1!') +
+              '</span></div>';
+            return;
+          }
+          box.innerHTML = '';
+          rows.forEach(function (row, idx) {
+            var medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1);
+            var div = document.createElement('div');
+            div.className = 'lb-row';
+            var rankSpan = document.createElement('span');
+            rankSpan.className = 'lb-rank';
+            rankSpan.textContent = medal;
+            var nameSpan = document.createElement('span');
+            nameSpan.className = 'lb-name';
+            nameSpan.textContent = (row.display_name || 'Oyuncu');
+            var scoreSpan = document.createElement('span');
+            scoreSpan.className = 'lb-score';
+            scoreSpan.textContent = Number(row.prestige_score || 0).toLocaleString('tr-TR') + ' P';
+            div.appendChild(rankSpan);
+            div.appendChild(nameSpan);
+            div.appendChild(scoreSpan);
+            box.appendChild(div);
+          });
+        })
+        .catch(function () {
+          var box = document.getElementById('liveLeaderboard');
+          box.innerHTML = '<div class="lb-row"><span class="lb-name">⚽ Web veya Mobil sürümden giriş yaparak canlı sıralamaya katıl!</span></div>';
+        });
+    })();
+
+    // =========================================================================
+    // 6. INTERACTIVE HTML5 MINI-PITCH PHYSICS DEMO
+    // =========================================================================
+    (function initMiniPitch() {
+      var canvas = document.getElementById('miniPitch');
+      var ctx = canvas.getContext('2d');
+      var W = 640, H = 400;
+      var maxInk = 420;
+      var usedInk = 0;
+      var segments = [];
+      var drawing = false;
+      var lastPt = null;
+      var running = false;
+      var scored = false;
+      var particles = [];
+
+      var ball = { x: 108, y: 112, vx: 2.1, vy: 0, r: 16 };
+      var goal = { x: 556, y: 215, w: 58, h: 124 };
+      var keeper = { x: 470, y: 255, vy: -1.65, r: 22 };
+
+      var ballImg = new Image(); ballImg.src = './media/lobby_hero_ball.png';
+      var keeperImg = new Image(); keeperImg.src = './media/goalkeeper_hd.png';
+
+      function resetBallOnly() {
+        ball.x = 108; ball.y = 112; ball.vx = 2.4; ball.vy = 0;
+        running = false; scored = false;
+      }
+
+      function fullReset() {
+        segments = [];
+        usedInk = 0;
+        particles = [];
+        resetBallOnly();
+        updateInkLabel();
+        setStatus(currentLang === 'tr'
+          ? 'Parmağınla veya fareyle topun altına rampa çiz!'
+          : 'Drag to draw a tactical ramp toward the goal!');
+      }
+
+      function setStatus(msg) {
+        document.getElementById('demoStatusText').textContent = msg;
+      }
+
+      window.updateInkLabel = function () {
+        var pct = Math.max(0, Math.round((1 - usedInk / maxInk) * 100));
+        var stars = pct >= 55 ? '★★★' : pct >= 25 ? '★★☆' : '★☆☆';
+        document.getElementById('demoInkLabel').textContent =
+          stars + ' %' + pct + (currentLang === 'tr' ? ' Mürekkep' : ' Ink');
+      };
+
+      function toCanvasCoords(evt) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * W,
+          y: ((clientY - rect.top) / rect.height) * H
+        };
+      }
+
+      function onDown(e) {
+        if (scored) fullReset();
+        if (running) resetBallOnly();
+        drawing = true;
+        lastPt = toCanvasCoords(e);
+        e.preventDefault();
+      }
+      function onMove(e) {
+        if (!drawing) return;
+        var pt = toCanvasCoords(e);
+        var dx = pt.x - lastPt.x, dy = pt.y - lastPt.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist >= 6 && usedInk < maxInk) {
+          var allow = Math.min(dist, maxInk - usedInk);
+          var nx = lastPt.x + (dx / dist) * allow;
+          var ny = lastPt.y + (dy / dist) * allow;
+          segments.push({ x1: lastPt.x, y1: lastPt.y, x2: nx, y2: ny });
+          usedInk += allow;
+          lastPt = { x: nx, y: ny };
+          updateInkLabel();
+        }
+        e.preventDefault();
+      }
+      function onUp() {
+        if (!drawing) return;
+        drawing = false;
+        if (segments.length > 1 && !running) {
+          running = true;
+          setStatus(currentLang === 'tr' ? '⚽ Top harekette!' : '⚽ Ball in motion!');
+        }
+      }
+
+      canvas.addEventListener('mousedown', onDown);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      canvas.addEventListener('touchstart', onDown, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+
+      document.getElementById('demoResetBtn').addEventListener('click', fullReset);
+      document.getElementById('demoShootBtn').addEventListener('click', function () {
+        if (scored) fullReset();
+        resetBallOnly();
+        running = true;
+      });
+
+      function spawnGoalConfetti() {
+        var cols = ['#4ade80', '#fbbf24', '#38bdf8', '#ffffff'];
+        for (var i = 0; i < 42; i++) {
+          particles.push({
+            x: goal.x + 10,
+            y: goal.y + goal.h * 0.5,
+            vx: -Math.random() * 6 - 1.5,
+            vy: (Math.random() - 0.55) * 8,
+            c: cols[i % cols.length],
+            life: 65
+          });
+        }
+      }
+
+      function stepPhysics() {
+        // Patrol goalkeeper
+        keeper.y += keeper.vy;
+        if (keeper.y < 175 || keeper.y > 312) keeper.vy *= -1;
+
+        if (running && !scored) {
+          for (var sub = 0; sub < 2; sub++) {
+            ball.vy += 0.14; // gravity
+            ball.x += ball.vx * 0.5;
+            ball.y += ball.vy * 0.5;
+
+            // Floor & ceiling
+            if (ball.y + ball.r > H - 26) {
+              ball.y = H - 26 - ball.r;
+              ball.vy *= -0.58;
+              ball.vx *= 0.985;
+            }
+            if (ball.y - ball.r < 14) {
+              ball.y = 14 + ball.r;
+              ball.vy *= -0.5;
+            }
+
+            // Drawn chalk segments collision
+            for (var i = 0; i < segments.length; i++) {
+              var s = segments[i];
+              var vx = s.x2 - s.x1, vy = s.y2 - s.y1;
+              var len2 = vx * vx + vy * vy;
+              if (len2 < 1) continue;
+              var t = ((ball.x - s.x1) * vx + (ball.y - s.y1) * vy) / len2;
+              t = Math.max(0, Math.min(1, t));
+              var cx = s.x1 + t * vx, cy = s.y1 + t * vy;
+              var dx = ball.x - cx, dy = ball.y - cy;
+              var d = Math.hypot(dx, dy);
+              var minD = ball.r + 4.5;
+              if (d < minD && d > 0.001) {
+                var nx = dx / d, ny = dy / d;
+                ball.x = cx + nx * minD;
+                ball.y = cy + ny * minD;
+                var dot = ball.vx * nx + ball.vy * ny;
+                if (dot < 0) {
+                  ball.vx -= 1.62 * dot * nx;
+                  ball.vy -= 1.62 * dot * ny;
+                  // Slight forward assist along ramp slope
+                  ball.vx += 0.06;
+                }
+              }
+            }
+
+            // Goalkeeper save collision
+            var kdx = ball.x - keeper.x, kdy = ball.y - keeper.y;
+            var kd = Math.hypot(kdx, kdy);
+            if (kd < ball.r + keeper.r) {
+              var knx = kdx / (kd || 1), kny = kdy / (kd || 1);
+              ball.x = keeper.x + knx * (ball.r + keeper.r + 2);
+              ball.y = keeper.y + kny * (ball.r + keeper.r + 2);
+              ball.vx = -Math.abs(ball.vx) * 0.75 - 1.5;
+              ball.vy = kny * 4.2;
+              setStatus(currentLang === 'tr'
+                ? '🧤 Kaleci kurtardı! Çizgiyi kalecinin üstünden aşır!'
+                : '🧤 Saved by keeper! Curve your ramp higher!');
+            }
+
+            // Goal check
+            if (
+              ball.x + ball.r * 0.4 > goal.x &&
+              ball.y > goal.y + 8 &&
+              ball.y < goal.y + goal.h
+            ) {
+              scored = true;
+              running = false;
+              spawnGoalConfetti();
+              setStatus(currentLang === 'tr'
+                ? '⚽ EFSANE GOOOL! Tam sürümde 2.500+ bölüm seni bekliyor!'
+                : '⚽ GOAL! 2,500+ stages await in the full game!');
+              break;
+            }
+
+            // Out of bounds reset
+            if (ball.x > W + 30 || ball.x < -30) {
+              resetBallOnly();
+              setStatus(currentLang === 'tr'
+                ? 'Aut! Çizgini düzenleyip tekrar dene.'
+                : 'Out! Adjust your line and try again.');
+              break;
+            }
+          }
+        }
+
+        for (var p = particles.length - 1; p >= 0; p--) {
+          var pt = particles[p];
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.18; pt.life--;
+          if (pt.life <= 0) particles.splice(p, 1);
+        }
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, W, H);
+        // Dark broadcast vignette + pitch turf strip
+        var grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, 'rgba(5, 14, 26, 0.42)');
+        grad.addColorStop(0.78, 'rgba(6, 22, 18, 0.55)');
+        grad.addColorStop(1, 'rgba(14, 72, 38, 0.88)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Turf ground line
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(20, H - 25);
+        ctx.lineTo(W - 20, H - 25);
+        ctx.stroke();
+
+        // Hint dotted guide when empty
+        if (segments.length === 0 && !running && !scored) {
+          ctx.save();
+          ctx.setLineDash([7, 7]);
+          ctx.strokeStyle = 'rgba(74, 222, 128, 0.42)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(115, 155);
+          ctx.quadraticCurveTo(295, 250, 485, 165);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Goal net & glowing frame
+        ctx.save();
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+        ctx.fillRect(goal.x, goal.y, goal.w, goal.h);
+        ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+        ctx.lineWidth = 1;
+        for (var gx = goal.x + 12; gx < goal.x + goal.w; gx += 12) {
+          ctx.beginPath(); ctx.moveTo(gx, goal.y); ctx.lineTo(gx, goal.y + goal.h); ctx.stroke();
+        }
+        for (var gy = goal.y + 14; gy < goal.y + goal.h; gy += 14) {
+          ctx.beginPath(); ctx.moveTo(goal.x, gy); ctx.lineTo(goal.x + goal.w, gy); ctx.stroke();
+        }
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(goal.x, goal.y + goal.h);
+        ctx.lineTo(goal.x, goal.y);
+        ctx.lineTo(goal.x + goal.w, goal.y);
+        ctx.lineTo(goal.x + goal.w, goal.y + goal.h);
+        ctx.stroke();
+        ctx.restore();
+
+        // Drawn neon chalk ramp
+        if (segments.length > 0) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.shadowColor = '#22c55e';
+          ctx.shadowBlur = 12;
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          for (var i = 0; i < segments.length; i++) {
+            ctx.moveTo(segments[i].x1, segments[i].y1);
+            ctx.lineTo(segments[i].x2, segments[i].y2);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Goalkeeper
+        if (keeperImg.complete && keeperImg.naturalWidth > 0) {
+          ctx.drawImage(keeperImg, keeper.x - 28, keeper.y - 30, 56, 60);
+        } else {
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(keeper.x, keeper.y, keeper.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Soccer ball
+        if (ballImg.complete && ballImg.naturalWidth > 0) {
+          ctx.drawImage(ballImg, ball.x - ball.r, ball.y - ball.r, ball.r * 2, ball.r * 2);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Confetti particles
+        for (var p = 0; p < particles.length; p++) {
+          ctx.fillStyle = particles[p].c;
+          ctx.fillRect(particles[p].x, particles[p].y, 6, 6);
+        }
+
+        stepPhysics();
+        requestAnimationFrame(render);
+      }
+
+      updateInkLabel();
+      requestAnimationFrame(render);
+    })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

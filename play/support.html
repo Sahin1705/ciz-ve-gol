@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çiz ve Gol — Resmi Destek &amp; Yardım Merkezi</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #040a12;
+      --card: rgba(16, 29, 49, 0.86);
+      --border: rgba(0, 201, 138, 0.28);
+      --accent: #00c98a;
+      --gold: #ffc21a;
+      --text: #f3f7fc;
+      --muted: #9fb2c8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #122847 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 36px 18px 64px;
+    }
+    .container { max-width: 840px; margin: 0 auto; }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+    .hero img {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(0, 201, 138, 0.28);
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 201, 138, 0.16);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h3 { font-size: 16px; font-weight: 700; margin: 16px 0 6px; color: #ffffff; }
+    p, li { color: #d6e2f0; font-size: 15px; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    li { margin-bottom: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #052017; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+    a.inline { color: var(--gold); text-decoration: none; }
+    a.inline:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      .hero { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <img src="./icon.png" alt="Çiz ve Gol App Icon" />
+      <div>
+        <span class="badge">iOS / iPadOS • Android • Web — Resmi Destek Merkezi</span>
+        <h1>Çiz ve Gol</h1>
+        <p class="subtitle">3D Fizik Tabanlı Futbol &amp; Çizim Bulmaca Oyunu — Destek, Bulut Kayıt, SSS ve İletişim</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Destek &amp; İletişim (Support &amp; Contact)</h2>
+      <p>
+        <strong>Çiz ve Gol</strong> ile ilgili her türlü soru, hata bildirimi, hesap/bulut kayıt talebi veya öneriniz için doğrudan geliştirici ekibimize ulaşabilirsiniz. Mesajlarınıza en geç 24–48 saat içinde dönüş yapılmaktadır.
+      </p>
+      <p style="margin-top:10px;">
+        For any technical support, cloud account inquiries, feedback, or bug reports regarding <strong>Çiz ve Gol</strong>, please contact the developer directly via email below. We respond within 24–48 hours.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./">
+          🏠 Resmi Web Sitesi (Home)
+        </a>
+        <a class="btn btn-primary" href="./play/">
+          ⚽ Web'de Oyna (Play Now)
+        </a>
+        <a class="btn btn-secondary" href="mailto:sadg7561@gmail.com?subject=%C3%87iz%20ve%20Gol%20Destek">
+          ✉️ E-posta: sadg7561@gmail.com
+        </a>
+        <a class="btn btn-secondary" href="./privacy.html">
+          🔒 Gizlilik Politikası (Privacy Policy)
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sıkça Sorulan Sorular (FAQ — TR &amp; EN)</h2>
+      <h3>1. Oyun ilerlemem nerede saklanıyor ve cihazlar arası Bulut Kayıt (Cloud Save) nasıl çalışır?</h3>
+      <p>
+        Hesap açmadan oynadığınızda tüm ilerlemeniz (geçilen bölümler, yıldızlar, altınlar, kozmetikler ve özel bölümler) cihazınızın yerel hafızasında saklanır. Dilerseniz <strong>Ayarlar (⚙️)</strong> menüsünden <strong>Apple ile Giriş</strong>, <strong>Google ile Giriş</strong> veya <strong>E-posta Tek Kullanımlık Kod (Email OTP)</strong> ile giriş yaparak ilerlemenizi <strong>iOS / iPadOS, Android ve Web</strong> sürümleri arasında bulutta (Supabase AB Frankfurt <code>eu-central-1</code> ve iOS iCloud Keychain) anında eşitleyebilirsiniz.
+      </p>
+      <p style="margin-top:6px;">
+        <em>EN:</em> Gameplay progress is saved locally on your device by default with no account required. Optionally, sign in via <strong>Settings (⚙️)</strong> using <strong>Sign in with Apple</strong>, <strong>Google Sign-In</strong>, or <strong>Email OTP</strong> to sync your progress seamlessly across <strong>iOS / iPadOS, Android, and Web</strong>.
+      </p>
+
+      <h3>2. Hesabımı ve bulut verilerimi nasıl kalıcı olarak silebilirim? (How do I delete my account &amp; cloud data?)</h3>
+      <p>
+        Oyun içinden <strong>Ayarlar (⚙️) &gt; Hesabı ve Bulut Kaydını Sil</strong> (<em>Settings &gt; Delete Account &amp; Cloud Data</em>) düğmesine dokunarak bulut hesabınızı, profilinizi, bulut oyun kaydınızı ve ilişkili çevrimiçi kayıtlarınızı istediğiniz an kalıcı olarak silebilirsiniz.
+      </p>
+
+      <h3>3. Dikey Kule Modu'na nasıl geçilir?</h3>
+      <p>Ana ekrandaki mor renkli <strong>DİKEY (500 Kule)</strong> kartına dokunduğunuzda ekran otomatik olarak dikey moda döner; ana menüye döndüğünüzde yatay stadyum görünümüne geri geçer.</p>
+
+      <h3>4. Topluluk bölümleri, Hayalet Düello ve Liderlik Tablosu nasıl kullanılır?</h3>
+      <p>Ana menüdeki <strong>EDİTÖR</strong> ekranından kendi bölümünüzü tasarlayıp paylaşım koduyla veya çevrimiçi topluluk vitrininde yayınlayabilir, diğer oyuncuların hayalet kayıtlarına (Ghost Duels) karşı yarışabilir ve küresel liderlik tablosunda (Game Center &amp; çevrimiçi sıralama) yerinizi alabilirsiniz.</p>
+
+      <h3>5. Ses veya müziği nasıl kapatabilirim?</h3>
+      <p>Ana ekranın sağ üst köşesindeki müzik (🎵) ve ses efekti (🔊) butonlarından veya Ayarlar menüsünden istediğiniz an ayrı ayrı açıp kapatabilirsiniz.</p>
+    </section>
+
+    <section class="card">
+      <h2>Uygulama Bilgileri (App Information)</h2>
+      <ul>
+        <li><strong>Uygulama Adı / App Name:</strong> Çiz ve Gol</li>
+        <li><strong>Geliştirici / Developer:</strong> Şahin Dağlı</li>
+        <li><strong>İletişim / Contact Email:</strong> <a class="inline" href="mailto:sadg7561@gmail.com">sadg7561@gmail.com</a></li>
+        <li><strong>Platformlar / Platforms:</strong> iOS / iPadOS • Android • Web</li>
+        <li><strong>Gizlilik Politikası / Privacy Policy:</strong> <a class="inline" href="./privacy.html">Gizlilik Politikamızı Görüntüle (View Privacy Policy)</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 Şahin Dağlı • Çiz ve Gol. Tüm hakları saklıdır.
+    </footer>
+  </div>
+</body>
+</html>

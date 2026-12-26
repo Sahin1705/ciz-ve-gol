@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <base href="/ciz-ve-gol/play/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Çiz ve Gol — 3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, engelleri aş, 10 HD stadyum ve 50 temada golünü at!">
+  <meta name="theme-color" content="#040A12">
+
+  <!-- Open Graph / Streamer & Social Share Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Çiz ve Gol — Tarayıcıda Hemen Oyna!">
+  <meta property="og:description" content="3D Fizik Tabanlı Futbol Bulmaca Oyunu. Çizgini çek, şutunu vur ve golünü at!">
+  <meta property="og:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Çiz ve Gol — 3D Fizik Futbol Oyunu">
+  <meta name="twitter:description" content="Tarayıcıdan indirmeden tam sürüm oyna!">
+  <meta name="twitter:image" content="https://sahin1705.github.io/ciz-ve-gol/icon.png">
+
+  <!-- iOS / PWA meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Çiz ve Gol">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Çiz ve Gol — 3D Fizik Futbol Oyunu</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #040A12;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    #stadium-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 38%, #0d283a 0%, #06101b 56%, #03070d 100%);
+      color: #f8fafc;
+      transition: opacity 0.45s ease;
+    }
+
+    #stadium-boot.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      box-shadow: 0 0 36px rgba(0, 201, 138, 0.38);
+      border: 1.5px solid rgba(0, 201, 138, 0.55);
+      margin-bottom: 18px;
+      animation: pulseGlow 1.6s ease-in-out infinite;
+    }
+
+    .boot-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .boot-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .boot-bar {
+      width: 190px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #00c98a, #38bdf8);
+      animation: slideBar 1.15s ease-in-out infinite;
+    }
+
+    .boot-links {
+      position: fixed;
+      bottom: 12px;
+      display: flex;
+      gap: 14px;
+      font-size: 11.5px;
+    }
+
+    .boot-links a {
+      color: rgba(148, 163, 184, 0.72);
+      text-decoration: none;
+    }
+
+    .boot-links a:hover {
+      color: #00c98a;
+    }
+
+    /* Mobile Portrait Rotate Hint */
+    #portrait-rotate-tip {
+      display: none;
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9990;
+      background: rgba(7, 19, 34, 0.90);
+      color: #e2e8f0;
+      border: 1px solid rgba(0, 201, 138, 0.45);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+      #portrait-rotate-tip.menu-active {
+        display: block;
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.98); box-shadow: 0 0 26px rgba(0, 201, 138, 0.30); }
+      50% { transform: scale(1.03); box-shadow: 0 0 42px rgba(0, 201, 138, 0.58); }
+    }
+
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(230%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stadium-boot">
+    <img class="boot-logo" src="favicon.png" alt="Çiz ve Gol">
+    <div class="boot-title">ÇİZ VE GOL</div>
+    <div class="boot-sub">3D Stadyum &amp; Fizik Motoru Yükleniyor...</div>
+    <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    <div class="boot-links">
+      <a href="../">🏠 Resmi Web Sitesi</a>
+      <a href="../support.html" target="_blank" rel="noopener">Destek Merkezi</a>
+      <a href="../privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a>
+    </div>
+  </div>
+
+  <div id="portrait-rotate-tip" class="menu-active">🔄 En iyi deneyim için telefonu yatay çevir</div>
+
+  <script>
+    window.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+    });
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('stadium-boot');
+      if (boot) {
+        boot.classList.add('hidden');
+        setTimeout(function () {
+          if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+        }, 500);
+      }
+      setTimeout(function () {
+        var tip = document.getElementById('portrait-rotate-tip');
+        if (tip) tip.classList.remove('menu-active');
+      }, 6500);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
