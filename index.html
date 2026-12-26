@@ -736,6 +736,92 @@
       color: #e9d5ff;
     }
 
+    /* Release & Build Changelog Timeline */
+    .changelog-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .rel-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px 24px;
+      transition: border-color 0.16s ease;
+    }
+    .rel-card.latest {
+      border: 1.5px solid rgba(74, 222, 128, 0.52);
+      box-shadow: 0 16px 44px rgba(34, 197, 94, 0.12);
+      background: linear-gradient(135deg, rgba(14, 38, 32, 0.90), rgba(14, 27, 45, 0.92));
+    }
+    .rel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rel-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rel-build-pill {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-variant-numeric: tabular-nums;
+    }
+    .rel-card.latest .rel-build-pill {
+      background: var(--emerald);
+      color: #032010;
+      border-color: var(--emerald);
+    }
+    .rel-live-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rel-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .rel-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .rel-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rel-list li {
+      font-size: 13.8px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .changelog-more-wrap {
+      text-align: center;
+      margin-top: 6px;
+    }
+
     /* FAQ Accordion */
     .faq-list {
       max-width: 860px;
@@ -872,9 +958,11 @@
 <body>
 
   <!-- Official Store & Web Links Configuration -->
+  <script src="./releases.js?v=58"></script>
   <script>
+    var _cvgBuildQ = '?b=' + (window.CVG_CURRENT_BUILD || 58);
     window.CVG_STORE_LINKS = {
-      webPlayUrl: './play/',
+      webPlayUrl: './play/' + _cvgBuildQ,
       // Paste live App Store & Google Play URLs here once store listings go public:
       appStoreUrl: '',
       googlePlayUrl: ''
@@ -886,19 +974,20 @@
     <div class="nav-inner">
       <a href="#top" class="brand">
         <img src="./icon.png" alt="Çiz ve Gol İkon" />
-        <span>ÇİZ VE GOL <span class="brand-tag">v1.1.0</span></span>
+        <span>ÇİZ VE GOL <span class="brand-tag" id="navBuildTag">v1.1.0 • Build #58</span></span>
       </a>
       <ul class="nav-links">
         <li><a href="#amac" data-i18n="nav_purpose">Amacı &amp; Oynanış</a></li>
         <li><a href="#modlar" data-i18n="nav_modes">Oyun Modları</a></li>
         <li><a href="#mekanikler" data-i18n="nav_mechanics">Mekanikler</a></li>
         <li><a href="#stadyumlar" data-i18n="nav_stadiums">Stadyumlar</a></li>
+        <li><a href="#guncellemeler" data-i18n="nav_updates">Güncellemeler</a></li>
         <li><a href="#arena" data-i18n="nav_arena">Sıralama &amp; Düello</a></li>
         <li><a href="#sss" data-i18n="nav_faq">SSS</a></li>
       </ul>
       <div class="nav-actions">
         <button type="button" class="lang-btn" id="langSwitch" aria-label="Change Language">🌐 EN</button>
-        <a href="./play/" class="btn-nav-play" data-i18n="nav_play_now">⚽ HEMEN OYNA</a>
+        <a href="./play/?b=58" class="btn-nav-play js-play-link" data-i18n="nav_play_now">⚽ HEMEN OYNA</a>
       </div>
     </div>
   </nav>
@@ -922,7 +1011,7 @@
 
           <div class="cta-stack">
             <div class="play-row">
-              <a href="./play/" class="btn-hero-play" data-i18n="cta_play_web">
+              <a href="./play/?b=58" class="btn-hero-play js-play-link" data-i18n="cta_play_web">
                 ⚽ WEB SÜRÜMÜNÜ HEMEN OYNA
               </a>
               <button type="button" class="btn-hero-theater" id="openTheaterBtn" data-i18n="cta_play_modal">
@@ -1042,7 +1131,7 @@
             <h3 style="font-size:22px; margin:8px 0;" data-i18n="m_endless_t">Sonsuz Lig &amp; Boss Karşılaşmaları</h3>
             <p data-i18n="m_endless_d">Hiç bitmeyen prosedürel lig maratonu! Her aşamada saha mekanikleri sertleşir, her 5 maçta bir özel Boss savunması sahaya çıkar ve yüksek altın ödülü kazandırır. Küresel Prestij Sıralaması'nda zirveyi belirleyen ana arenadır.</p>
           </div>
-          <a href="./play/" class="btn-hero-play" style="flex-shrink:0;" data-i18n="m_endless_cta">Lig Maçına Çık →</a>
+          <a href="./play/?b=58" class="btn-hero-play js-play-link" style="flex-shrink:0;" data-i18n="m_endless_cta">Lig Maçına Çık →</a>
         </div>
 
         <div class="mode-card">
@@ -1198,6 +1287,22 @@
     </div>
   </section>
 
+  <!-- Latest Updates / Build Changelog Section -->
+  <section class="block" id="guncellemeler">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" data-i18n="upd_tag">SÜRÜM GÜNLÜĞÜ • CANLI YAMA NOTLARI</span>
+        <h2 data-i18n="upd_title">🚀 Son Yapılan Güncellemeler</h2>
+        <p data-i18n="upd_desc">Yayınladığımız her yeni Build ile eklenen güvenlik katmanlarını, fizik iyileştirmelerini ve yeni oyun özelliklerini şeffaf biçimde buradan takip edebilirsin.</p>
+      </div>
+
+      <div class="changelog-wrap" id="changelogContainer"></div>
+      <div class="changelog-more-wrap" id="changelogToggleWrap" style="display:none; margin-top:16px;">
+        <button type="button" class="lang-btn" id="changelogToggleBtn" style="padding:10px 18px;"></button>
+      </div>
+    </div>
+  </section>
+
   <!-- Live Leaderboard & Ghost Duel Launcher -->
   <section class="block" id="arena">
     <div class="container">
@@ -1290,7 +1395,8 @@
           <p class="copyright" data-i18n="footer_copy">© 2026 Şahin Dağlı • Çiz ve Gol (Draw &amp; Goal). Tüm hakları saklıdır.</p>
         </div>
         <div class="footer-links">
-          <a href="./play/" data-i18n="ft_play">⚽ Web'de Oyna</a>
+          <a href="./play/?b=58" class="js-play-link" data-i18n="ft_play">⚽ Web'de Oyna</a>
+          <a href="#guncellemeler" data-i18n="nav_updates">🚀 Güncellemeler</a>
           <a href="./support.html" data-i18n="ft_support">🛠️ Destek Merkezi</a>
           <a href="./privacy.html" data-i18n="ft_privacy">🔒 Gizlilik Politikası</a>
           <a href="mailto:sadg7561@gmail.com">✉️ sadg7561@gmail.com</a>
@@ -1307,7 +1413,7 @@
         Çiz ve Gol mobil sürümü mağaza yayın sürecindedir! Beklemeden hemen şimdi tarayıcında tam sürümü oynayabilir ve Google / E-posta bulut hesabınla kaydettiğin tüm ilerlemeni mağaza açıldığı an telefonuna aktarabilirsin.
       </p>
       <div class="modal-actions">
-        <a href="./play/" class="btn-hero-play" style="font-size:14px;padding:12px 20px;" data-i18n="modal_play_btn">⚽ Web'de Hemen Başla</a>
+        <a href="./play/?b=58" class="btn-hero-play js-play-link" style="font-size:14px;padding:12px 20px;" data-i18n="modal_play_btn">⚽ Web'de Hemen Başla</a>
         <button type="button" class="lang-btn" id="closeStoreModal" style="padding:12px 16px;" data-i18n="modal_close_btn">Kapat</button>
       </div>
     </div>
@@ -1319,7 +1425,7 @@
       <div class="theater-bar">
         <span>⚽ ÇİZ VE GOL — CANLI WEB SÜRÜMÜ</span>
         <div class="theater-bar-btns">
-          <a href="./play/" class="btn-mini shoot" style="text-decoration:none;" data-i18n="th_full">⛶ Tam Sayfa Aç</a>
+          <a href="./play/?b=58" class="btn-mini shoot js-play-link" style="text-decoration:none;" data-i18n="th_full">⛶ Tam Sayfa Aç</a>
           <button type="button" class="btn-mini" id="closeTheaterBtn" data-i18n="modal_close_btn">✕ Kapat</button>
         </div>
       </div>
@@ -1337,6 +1443,7 @@
         nav_modes: 'Oyun Modları',
         nav_mechanics: 'Mekanikler',
         nav_stadiums: 'Stadyumlar',
+        nav_updates: 'Güncellemeler',
         nav_arena: 'Sıralama & Düello',
         nav_faq: 'SSS',
         nav_play_now: '⚽ HEMEN OYNA',
@@ -1417,6 +1524,9 @@
         chip_kits: '👕 50 Özel Forma',
         chip_cloud: '☁️ Apple • Google • E-posta Bulut Kayıt',
         chip_sec: '🛡️ Donanım Zırhlı Hile Koruması',
+        upd_tag: 'SÜRÜM GÜNLÜĞÜ • CANLI YAMA NOTLARI',
+        upd_title: '🚀 Son Yapılan Güncellemeler',
+        upd_desc: 'Yayınladığımız her yeni Build ile eklenen güvenlik katmanlarını, fizik iyileştirmelerini ve yeni oyun özelliklerini şeffaf biçimde buradan takip edebilirsin.',
         lb_title: '🏆 Canlı Küresel Prestij Sıralaması',
         lb_live: '● CANLI VERİ',
         lb_sub: 'Bot veya sahte isim yok — doğrudan Supabase bulut sunucusundan gerçek oyuncuların anlık prestij puanları.',
@@ -1449,6 +1559,7 @@
         nav_modes: 'Game Modes',
         nav_mechanics: 'Mechanics',
         nav_stadiums: 'Stadiums',
+        nav_updates: 'Updates',
         nav_arena: 'Leaderboard & Duels',
         nav_faq: 'FAQ',
         nav_play_now: '⚽ PLAY NOW',
@@ -1529,6 +1640,9 @@
         chip_kits: '👕 50 Custom Kits',
         chip_cloud: '☁️ Apple • Google • Email Cloud Sync',
         chip_sec: '🛡️ Hardware-Backed Anti-Tamper',
+        upd_tag: 'RELEASE CHANGELOG • PATCH NOTES',
+        upd_title: '🚀 Latest Build Updates',
+        upd_desc: 'Track every new security shield, physics refinement, and gameplay feature shipped across every live Build.',
         lb_title: '🏆 Live Global Prestige Leaderboard',
         lb_live: '● LIVE DATA',
         lb_sub: 'Zero bots or fake names — real player prestige scores streamed live from Supabase.',
@@ -1574,6 +1688,7 @@
       if (activeTab) updateStadiumFromTab(activeTab);
       document.getElementById('duelCodeInput').placeholder =
         lang === 'tr' ? 'Örn: K8X9M2 veya düello linki...' : 'e.g. K8X9M2 or duel URL...';
+      renderChangelog();
       updateInkLabel();
     }
 
@@ -1621,10 +1736,114 @@
     var theaterIframe = document.getElementById('theaterIframe');
     document.getElementById('openTheaterBtn').addEventListener('click', function () {
       if (!theaterIframe.src || theaterIframe.src === 'about:blank') {
-        theaterIframe.src = './play/';
+        theaterIframe.src = window.CVG_STORE_LINKS.webPlayUrl;
       }
       theaterModal.classList.add('open');
     });
+
+    // Dynamic Build Badge & Release Changelog Renderer
+    var showAllReleases = false;
+    (function syncLiveBuildBadge() {
+      var ver = window.CVG_CURRENT_VERSION || 'v1.1.0';
+      var bld = window.CVG_CURRENT_BUILD || 58;
+      var navTag = document.getElementById('navBuildTag');
+      if (navTag) navTag.textContent = ver + ' • Build #' + bld;
+      var playUrl = './play/?b=' + bld;
+      window.CVG_STORE_LINKS.webPlayUrl = playUrl;
+      document.querySelectorAll('.js-play-link').forEach(function (a) {
+        a.setAttribute('href', playUrl);
+      });
+    })();
+
+    function renderChangelog() {
+      var container = document.getElementById('changelogContainer');
+      var toggleWrap = document.getElementById('changelogToggleWrap');
+      var toggleBtn = document.getElementById('changelogToggleBtn');
+      var list = Array.isArray(window.CVG_RELEASES) ? window.CVG_RELEASES : [];
+      if (!container || list.length === 0) return;
+
+      var visible = showAllReleases ? list : list.slice(0, 3);
+      var badgeMap = {
+        green: 'b-green',
+        blue: 'b-blue',
+        purple: 'b-purple',
+        gold: 'b-gold',
+        red: 'b-red'
+      };
+
+      container.innerHTML = '';
+      visible.forEach(function (rel) {
+        var card = document.createElement('article');
+        card.className = 'rel-card' + (rel.isLatest ? ' latest' : '');
+
+        var top = document.createElement('div');
+        top.className = 'rel-top';
+
+        var badges = document.createElement('div');
+        badges.className = 'rel-badges';
+
+        var buildPill = document.createElement('span');
+        buildPill.className = 'rel-build-pill';
+        buildPill.textContent = rel.version + ' • Build #' + rel.build;
+        badges.appendChild(buildPill);
+
+        if (rel.isLatest) {
+          var liveSpan = document.createElement('span');
+          liveSpan.className = 'rel-live-tag';
+          liveSpan.textContent = currentLang === 'tr' ? '● AKTİF CANLI SÜRÜM' : '● ACTIVE LIVE BUILD';
+          badges.appendChild(liveSpan);
+        }
+
+        var catSpan = document.createElement('span');
+        catSpan.className = 'mode-badge ' + (badgeMap[rel.badgeColor] || 'b-green');
+        catSpan.textContent = currentLang === 'tr' ? rel.tagTr : rel.tagEn;
+        badges.appendChild(catSpan);
+
+        var dateSpan = document.createElement('span');
+        dateSpan.className = 'rel-date';
+        dateSpan.textContent = currentLang === 'tr' ? rel.dateTr : rel.dateEn;
+
+        top.appendChild(badges);
+        top.appendChild(dateSpan);
+
+        var h3 = document.createElement('h3');
+        h3.textContent = currentLang === 'tr' ? rel.titleTr : rel.titleEn;
+
+        var ul = document.createElement('ul');
+        ul.className = 'rel-list';
+        var items = currentLang === 'tr' ? rel.itemsTr : rel.itemsEn;
+        (items || []).forEach(function (txt) {
+          var li = document.createElement('li');
+          li.textContent = txt;
+          ul.appendChild(li);
+        });
+
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(ul);
+        container.appendChild(card);
+      });
+
+      if (list.length > 3 && toggleWrap && toggleBtn) {
+        toggleWrap.style.display = 'block';
+        toggleBtn.textContent = showAllReleases
+          ? (currentLang === 'tr' ? '▲ Daha Az Göster' : '▲ Show Fewer Builds')
+          : (currentLang === 'tr'
+              ? '▼ Tüm Güncelleme Geçmişini Gör (' + list.length + ' Sürüm)'
+              : '▼ View All Build History (' + list.length + ' Builds)');
+      } else if (toggleWrap) {
+        toggleWrap.style.display = 'none';
+      }
+    }
+
+    var clToggleBtn = document.getElementById('changelogToggleBtn');
+    if (clToggleBtn) {
+      clToggleBtn.addEventListener('click', function () {
+        showAllReleases = !showAllReleases;
+        renderChangelog();
+      });
+    }
+    renderChangelog();
     document.getElementById('closeTheaterBtn').addEventListener('click', function () {
       theaterModal.classList.remove('open');
       theaterIframe.src = 'about:blank';

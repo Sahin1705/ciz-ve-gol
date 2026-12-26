@@ -1,0 +1,119 @@
+// Official Release & Build Changelog Feed for Çiz ve Gol (Draw & Goal)
+// Keep the newest build at index 0 and increment CVG_CURRENT_BUILD on every release.
+window.CVG_CURRENT_VERSION = 'v1.1.0';
+window.CVG_CURRENT_BUILD = 58;
+
+window.CVG_RELEASES = [
+  {
+    build: 58,
+    version: 'v1.1.0',
+    dateTr: '26 Aralık 2026',
+    dateEn: 'Dec 26, 2026',
+    isLatest: true,
+    badgeColor: 'green',
+    tagTr: 'ZIRH & BÜTÜNLÜK',
+    tagEn: 'INTEGRITY SHIELD',
+    titleTr: 'Doğrudan ARM64 İmza Doğrulaması & Sunucu Sertifika Kilidi',
+    titleEn: 'Direct ARM64 Signature Verification & Server Attestation',
+    itemsTr: [
+      'Android paketlerinde Java/Smali katmanına güvenmeden doğrudan çekirdek (/proc/self/maps) üzerinden APK Sig Block 42 X.509 sertifikasını okuyan ARM64 doğrulayıcı eklendi.',
+      'iOS tarafında çalışma zamanı dinamik kütüphane enjeksiyon taraması devreye alındı.',
+      'Supabase sunucu taraflı sertifika ve paket doğrulaması (verify_app_session) ile resmi olmayan modlu paketlere tam ekran kilit ve mağaza/bulut koruması getirildi.',
+      'Web sürümünde eski derlemelerin önbellekte takılmasını önleyen anlık sürüm yenileme altyapısına geçildi.'
+    ],
+    itemsEn: [
+      'Added direct ARM64 POSIX APK Sig Block 42 X.509 certificate verification bypassing Java/Smali wrappers.',
+      'Enabled runtime dynamic library injection scanning on iOS.',
+      'Connected server-side certificate & bundle attestation (verify_app_session) with a 32-language tamper lock screen and economy/cloud write guards.',
+      'Eliminated browser Service Worker cache lag so web players always load the latest build immediately.'
+    ]
+  },
+  {
+    build: 57,
+    version: 'v1.1.0',
+    dateTr: '26 Aralık 2026',
+    dateEn: 'Dec 26, 2026',
+    isLatest: false,
+    badgeColor: 'blue',
+    tagTr: 'ÇEVRİMİÇİ DÖNGÜ & WEB VİTRİN',
+    tagEn: 'HYBRID ONLINE & SHOWCASE SITE',
+    titleTr: 'Saat Hilesine Bağışık Hibrit Yaşam Döngüsü & Resmi Tanıtım Sitesi',
+    titleEn: 'Clock-Tamper-Proof Hybrid Online Lifecycle & Official Showcase Website',
+    itemsTr: [
+      'Yeni oyuncular için ilk 15 bölüm tamamen çevrimdışı (uçak ve metro dostu) olarak yapılandırıldı.',
+      '16. bölümden itibaren telefon tarihini ileri almaya ve yeniden başlatmaya %100 bağışık donanım saati sayacı + 20 dk / 5 maç bağlantı kopma toleransı eklendi.',
+      'Canlı interaktif mini saha, gerçek zamanlı liderlik tablosu ve hayalet düello başlatıcı içeren resmi tanıtım sitesi yayına alındı.'
+    ],
+    itemsEn: [
+      'First 15 progression levels play 100% offline with zero friction.',
+      'Added hardware-monotonic 3-minute offline cooldown (immune to phone date/time changes and reboots) plus 20-min / 5-match signal-drop grace leases.',
+      'Launched the official showcase website featuring an interactive HTML5 mini-pitch, live Supabase leaderboard, and Ghost Duel code launcher.'
+    ]
+  },
+  {
+    build: 56,
+    version: 'v1.1.0',
+    dateTr: '26 Aralık 2026',
+    dateEn: 'Dec 26, 2026',
+    isLatest: false,
+    badgeColor: 'purple',
+    tagTr: 'ŞİFRELEME & REKABET',
+    tagEn: 'ENCRYPTION & FAIR PLAY',
+    titleTr: 'Donanım Tabanlı AES-256-GCM Kayıt Kasası & Rekabetçi İpucu Modeli',
+    titleEn: 'Hardware AES-256-GCM Save Vault & Competitive Hint Model',
+    itemsTr: [
+      'Altın, yıldız, joker ve kozmetik kayıtları Android Keystore ve iOS Keychain donanım anahtarlarıyla AES-256-GCM formatında mühürlendi.',
+      'Bellek içi dinamik XOR + kanarya maskelemesi (ProtectedInt) ve makine kodu karartma (--obfuscate) entegre edildi.',
+      'Rekabeti artırmak için ipuçları yalnızca her modun ilk 5 öğretici bölümüyle sınırlandırıldı; 6. bölümden sonrası tamamen oyuncu becerisine bırakıldı.'
+    ],
+    itemsEn: [
+      'Sealed all 11 economy and progression keys inside hardware-backed Android Keystore and iOS Keychain AES-256-GCM vaults.',
+      'Added CSPRNG dual-share RAM integer masking (ProtectedInt) and native Dart AOT code obfuscation.',
+      'Restricted optional hints strictly to the first 5 tutorial stages per mode — levels 6+ are 100% pure player skill.'
+    ]
+  },
+  {
+    build: 55,
+    version: 'v1.1.0',
+    dateTr: '26 Aralık 2026',
+    dateEn: 'Dec 26, 2026',
+    isLatest: false,
+    badgeColor: 'gold',
+    tagTr: '3D KARAKTER & FİZİK DENETİMİ',
+    tagEn: '3D RIGGING & ENGINE AUDIT',
+    titleTr: '3D Kadın Futbolcu İskelet İyileştirmesi & 82 Maddelik Müfettiş Paketi',
+    titleEn: 'Female 3D Athlete Rigging Polish & 82-Point Zero-Tolerance Audit',
+    itemsTr: [
+      'Kadın 3D karakterin omuz/dirsek iskelet ağırlıkları yeniden kalibre edilerek tüm şut ve sevinç pozlarında doğal kol deformasyonu sağlandı.',
+      'Yeni 4. taktik joker "Süre Dondur" (sayacı 5.5 sn durdurur + 8 sn ekler) eklendi; "Kaleci Dondur" artık kaleciyi ve hareketli engelleri fiziksel olarak donduruyor.',
+      '32 dil çeviri eşitliği, Arapça/Farsça/İbranice sağdan-sola (RTL) arayüz hizalamaları, 60–120 FPS bellek temizliği ve tam hesap silme doğrulandı.'
+    ],
+    itemsEn: [
+      'Recalibrated shoulder and elbow skinning pivots on the female 3D athlete across all kick and celebration poses.',
+      'Added 4th tactical power-up "Chrono Freeze" (+8s & 5.5s timer freeze) while "Freeze Keeper" physically freezes keepers and moving obstacles.',
+      'Completed an 82-point audit across 32 languages, RTL layouts, 60–120 FPS memory disposal, and full in-app account deletion.'
+    ]
+  },
+  {
+    build: 53,
+    version: 'v1.1.0',
+    dateTr: '25–26 Aralık 2026',
+    dateEn: 'Dec 25–26, 2026',
+    isLatest: false,
+    badgeColor: 'green',
+    tagTr: 'ÇAPRAZ PLATFORM & TOPLULUK',
+    tagEn: 'CROSS-PLATFORM & COMMUNITY',
+    titleTr: 'Apple/Google Bulut Kayıt, Topluluk Arenası, Hayalet Düello & 50 Forma',
+    titleEn: 'Apple/Google Cloud Sync, Community Arena, Ghost Duels & 50 Kits',
+    itemsTr: [
+      'Apple, Google ve E-posta Tek Kullanımlık Kod (OTP) ile iOS, Android ve Web arasında anlık bulut kayıt eşitlemesi kuruldu.',
+      'Erkek & Kadın 3D futbolcu seçimi, 50 kulüp/ülke forması, 10 HD stadyum ve 2.500+ fizik doğrulamalı bölüm tamamlandı.',
+      'Bölüm Editörü, oynandıkça telif altını kazandıran Topluluk Arenası, tek linkli Hayalet Düello ve 7 aşamalı Haftalık Hava Durumu Kupası açıldı.'
+    ],
+    itemsEn: [
+      'Launched cross-platform Cloud Save across iOS, Android, and Web via Sign in with Apple, Google Sign-In, and Email OTP.',
+      'Streamlined 3D Male & Female athletes paired with 50 kits, 10 HD stadiums, and 2,500+ solver-verified stages.',
+      'Opened the Level Editor, royalty-paying Community Arena, shareable Ghost Duel links, and 7-stage Weekly Weather Cup.'
+    ]
+  }
+];
