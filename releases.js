@@ -1,15 +1,38 @@
 // Official Release & Build Changelog Feed for Çiz ve Gol (Draw & Goal)
 // Keep the newest build at index 0 and increment CVG_CURRENT_BUILD on every release.
 window.CVG_CURRENT_VERSION = 'v1.1.0';
-window.CVG_CURRENT_BUILD = 59;
+window.CVG_CURRENT_BUILD = 60;
 
 window.CVG_RELEASES = [
+  {
+    build: 60,
+    version: 'v1.1.0',
+    dateTr: '27 Aralık 2026',
+    dateEn: 'Dec 27, 2026',
+    isLatest: true,
+    badgeColor: 'green',
+    tagTr: 'DİKEY (9:16) HD TEMALAR',
+    tagEn: 'VERTICAL 9:16 HD THEMES',
+    titleTr: 'Dikey Kule Modu İçin Doğal 9:16 HD Stadyum & Tema Varyasyonları ve Tam Ekran Uyum',
+    titleEn: 'Native 9:16 Vertical HD Stadium & Theme Variations + Edge-to-Edge Tower Fit',
+    itemsTr: [
+      '10 HD Stadyum ve 50 Açık Dünya Temasının tamamı için dikey ekranlara özel üretilmiş 27 doğal 9:16 HD dikey sahne varyasyonu (*_portrait_hd.jpg) eklendi.',
+      'Dikey (500 Kule) bölümlerinde arka planın yakınlaşıp kesilmesine yol açan sabit çerçeve yerine gerçek ekran alanına (visibleWorldRect) çentikten alt çubuğa sıfır boşlukla tam oturan dinamik kamera ölçeklemesi devreye alındı.',
+      'Canlı projektör huzmeleri, tribün flaşları, LED saha şeritleri ve biyom/hava efektleri (LiveBackdropFx) dikey 9:16 oranlarına göre yeniden kalibre edildi; geniş masaüstü ekranlarda dikey kule sınırlarını çerçeveleyen sinematik yan kanatlar eklendi.',
+      'Mağaza ekranındaki Stadyum ve Tema vitrinine tek dokunuşla 16:9 (Yatay) ve 9:16 (Dikey) canlı önizleme geçiş butonu eklendi.'
+    ],
+    itemsEn: [
+      'Added 27 native photorealistic 9:16 vertical HD backdrop variations (*_portrait_hd.jpg) powering all 10 HD Stadiums and 50 Open-World Themes in Portrait Tower mode.',
+      'Upgraded FieldBackground to fit the exact device visibleWorldRect edge-to-edge (eliminating horizontal over-cropping on 9:19.5 phones and side gaps on wide desktop monitors).',
+      'Calibrated LiveBackdropFx stadium crowd flashes, LED perimeter ribbons, floodlight cones, and weather particles for vertical 9:16 proportions, plus added a 16:9 / 9:16 live preview toggle in the Shop.'
+    ]
+  },
   {
     build: 59,
     version: 'v1.1.0',
     dateTr: '27 Aralık 2026',
     dateEn: 'Dec 27, 2026',
-    isLatest: true,
+    isLatest: false,
     badgeColor: 'green',
     tagTr: 'CANLI STADYUM & ATMOSFER',
     tagEn: 'LIVING STADIUMS & FX',
