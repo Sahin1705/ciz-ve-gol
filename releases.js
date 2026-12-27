@@ -1,15 +1,39 @@
 // Official Release & Build Changelog Feed for Çiz ve Gol (Draw & Goal)
 // Keep the newest build at index 0 and increment CVG_CURRENT_BUILD on every release.
 window.CVG_CURRENT_VERSION = 'v1.1.0';
-window.CVG_CURRENT_BUILD = 60;
+window.CVG_CURRENT_BUILD = 61;
 
 window.CVG_RELEASES = [
+  {
+    build: 61,
+    version: 'v1.1.0',
+    dateTr: '27 Aralık 2026',
+    dateEn: 'Dec 27, 2026',
+    isLatest: true,
+    badgeColor: 'green',
+    tagTr: 'ÇİFT OYUN DÜNYASI (YATAY & DİKEY)',
+    tagEn: 'DUAL GAME MODES (16:9 & 9:16)',
+    titleTr: 'Açılış Yatay/Dikey Mod Seçimi, Tam Dikey Arayüz, Dikey Sonsuz Lig & 500 Dikey Şut Kulesi',
+    titleEn: 'Dual Landscape/Vertical Game Modes, Full Vertical UI, Tower League & 500 Tower Striker Levels',
+    itemsTr: [
+      'İlk açılışta Yatay Oyun Modu (16:9) veya Dikey Oyun Modu (9:16) seçim ekranı ve Ana Menü üst barına tek dokunuşla geçiş sağlayan "Mod Değiştir" eklentisi eklendi.',
+      'Dikey Mod seçildiğinde Ana Menü (3D top sektiren karakter dahil), Mağaza, Özellikler, Görevler, Kariyer, Turnuva, Editör, Arena ve Ayarlar pencerelerinin tamamı %100 dikey arayüze geçecek şekilde yenilendi.',
+      'Mod izolasyonu devreye alındı: Yatay modda yalnızca yatay bölümler (Sonsuz Lig, 1.000 Klasik, 1.000 Şut), Dikey modda ise yalnızca dikey bölümler gösterilir.',
+      'Dikey moda özel yeni "Dikey Sonsuz Lig" (ayrı aşama kaydı ve her 5 maçta Boss +50 Altın) ile 3D şutçu balkonlu "500 Dikey Şut Kulesi" modu eklendi.'
+    ],
+    itemsEn: [
+      'Added first-launch Landscape (16:9) vs Vertical (9:16) Game Mode selection plus a 1-tap Mode Switcher addon button on the Main Menu and Settings.',
+      'Full 9:16 vertical UI adaptation across the Main Menu (including the live 3D juggling footballer), Shop, Addons, Missions, Career, Weekly Cup, Level Editor, and Community Arena.',
+      'Strict mode isolation: Landscape Mode showcases 16×9 modes (Endless League, 1,000 Classic, 1,000 Striker), while Vertical Mode showcases 9×16 modes.',
+      'Introduced Vertical Endless Tower League (independent stage progression & Boss every 5 stages) and 500 Vertical Striker Tower levels with 3D sky-balcony shooting.'
+    ]
+  },
   {
     build: 60,
     version: 'v1.1.0',
     dateTr: '27 Aralık 2026',
     dateEn: 'Dec 27, 2026',
-    isLatest: true,
+    isLatest: false,
     badgeColor: 'green',
     tagTr: 'DİKEY (9:16) HD TEMALAR',
     tagEn: 'VERTICAL 9:16 HD THEMES',
